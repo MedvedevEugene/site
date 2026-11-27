@@ -12,18 +12,20 @@ export async function POST(request: Request) {
     }
 
     const code = generateAuthCode();
-    const pendingToken = await createPendingLoginToken(email, code);
     const sent = await sendAuthCodeEmail(email, code);
 
-    // Временный режим: даже если письмо не отправилось, даем пройти вход для тестирования инструментов.
-    const bypassHint = !sent.ok
-      ? "Почта временно отключена. Введите любые цифры в поле кода."
-      : undefined;
+    if (!sent.ok) {
+      console.error("[auth/request-code] email was not sent", sent);
+      return NextResponse.json(
+        { error: "Не удалось отправить код. Почтовый сервис ещё не настроен или временно недоступен." },
+        { status: 503 }
+      );
+    }
+
+    const pendingToken = await createPendingLoginToken(email, code);
 
     const response = NextResponse.json({
       ok: true,
-      devCode: !sent.ok && "skipped" in sent && sent.skipped ? code : undefined,
-      universalHint: bypassHint,
     });
 
     response.cookies.set(PENDING_COOKIE, pendingToken, {

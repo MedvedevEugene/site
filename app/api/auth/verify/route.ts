@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { cookies } from "next/headers";
 import { prisma } from "@/lib/db";
 import {
   createUserSessionToken,
@@ -7,6 +8,7 @@ import {
   USER_SESSION_COOKIE,
 } from "@/lib/user-auth";
 import { isAdminEmail, resolveUserRole } from "@/lib/admin-access";
+import { PENDING_COOKIE, verifyPendingLoginToken } from "@/lib/auth-pending";
 
 export async function POST(request: Request) {
   try {
@@ -14,11 +16,19 @@ export async function POST(request: Request) {
     const email = normalizeEmail(String(body.email || ""));
     const code = String(body.code || "").trim();
 
-    if (!isValidEmail(email) || !/^\d{1,12}$/.test(code)) {
+    if (!isValidEmail(email) || !/^\d{6}$/.test(code)) {
       return NextResponse.json({ error: "Некорректные данные" }, { status: 400 });
     }
-    // Временный режим без рассылки: код не проверяем, достаточно валидного email и цифр.
-    void code;
+
+    const cookieStore = await cookies();
+    const pendingToken = cookieStore.get(PENDING_COOKIE)?.value;
+    const pending = pendingToken ? await verifyPendingLoginToken(pendingToken) : null;
+    if (!pending || pending.email !== email || pending.code !== code) {
+      return NextResponse.json(
+        { error: "Код неверный или срок его действия истёк. Запросите новый код." },
+        { status: 401 }
+      );
+    }
 
     const role = isAdminEmail(email) ? "admin" : "user";
 
@@ -53,6 +63,13 @@ export async function POST(request: Request) {
       secure: process.env.NODE_ENV === "production",
       path: "/",
       maxAge: 60 * 60 * 24 * 30,
+    });
+    response.cookies.set(PENDING_COOKIE, "", {
+      httpOnly: true,
+      sameSite: "lax",
+      secure: process.env.NODE_ENV === "production",
+      path: "/",
+      maxAge: 0,
     });
 
     return response;

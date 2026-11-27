@@ -28,8 +28,6 @@ export function ToolLogin({
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [consent, setConsent] = useState(false);
-  const [devHint, setDevHint] = useState("");
-  const [universalHint, setUniversalHint] = useState("");
 
   async function requestCode(e: React.FormEvent) {
     e.preventDefault();
@@ -46,8 +44,6 @@ export function ToolLogin({
         setError(data.error || "Не удалось отправить код");
         return;
       }
-      if (data.devCode) setDevHint(`Код для разработки: ${data.devCode}`);
-      if (data.universalHint) setUniversalHint(data.universalHint);
       setStep("code");
     } catch {
       setError("Ошибка сети. Попробуйте позже.");
@@ -117,22 +113,20 @@ export function ToolLogin({
           <p className="text-sm text-muted m-0">
             Код отправлен на <strong>{email}</strong>
           </p>
-          {universalHint && <p className="text-xs text-primary bg-cream rounded-lg p-2 m-0">{universalHint}</p>}
-          {devHint && <p className="text-xs text-amber-700 bg-amber-50 rounded-lg p-2 m-0">{devHint}</p>}
           <input
             type="text"
             inputMode="numeric"
             pattern="\d+"
-            maxLength={12}
+            maxLength={6}
             required
             value={code}
             onChange={(e) => setCode(e.target.value.replace(/\D/g, ""))}
-            placeholder="Любые цифры"
+            placeholder="6 цифр из письма"
             className="tool-input text-center tracking-[0.3em] text-lg"
             autoComplete="one-time-code"
           />
           {error && <p className="text-sm text-red-600 m-0">{error}</p>}
-          <button type="submit" className="btn btn-primary w-full" disabled={loading || code.length < 1}>
+          <button type="submit" className="btn btn-primary w-full" disabled={loading || code.length !== 6}>
             {loading ? "Проверяем…" : "Войти"}
           </button>
           <button
@@ -142,8 +136,6 @@ export function ToolLogin({
               setStep("email");
               setCode("");
               setError("");
-              setDevHint("");
-              setUniversalHint("");
             }}
           >
             Другой email
