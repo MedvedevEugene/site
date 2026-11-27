@@ -91,7 +91,7 @@ export async function generateAiCompletion(prompt: string): Promise<AiCompletion
   const openAiKey = process.env.OPENAI_API_KEY?.trim();
   const siteUrl =
     process.env.NEXT_PUBLIC_SITE_URL ||
-    (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "https://psychologydemo-ten.vercel.app");
+    "http://localhost:3000";
 
   const messages: ChatMessage[] = [
     {
