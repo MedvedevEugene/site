@@ -3,3 +3,5 @@
 .close{position:sticky;top:12px;display:block;margin:12px 12px -44px auto;width:32px;height:32px;border:1px solid #29253f;border-radius:50%;background:white;color:#29253f;z-index:1;font-size:24px;line-height:1;cursor:pointer}
 .close:hover{background:#7145cb;color:white;border-color:#7145cb}
 @media(max-width:650px){.overlay{padding:16px}.dialog{max-height:calc(100dvh - 32px)}}
+
+.dialog form h3 { padding-right: 36px; overflow-wrap: anywhere; }

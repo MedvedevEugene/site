@@ -191,24 +191,26 @@ export function CallbackPopup({ open, onClose, variant = "default" }: CallbackPo
 }
 
 export function CookieBanner() {
-  const [visible, setVisible] = useState(true);
+  const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    if (localStorage.getItem("cookie-accepted")) {
-      setVisible(false);
+    try {
+      setVisible(!localStorage.getItem("cookie-accepted"));
+    } catch {
+      setVisible(true);
     }
   }, []);
 
   if (!visible) return null;
 
   function accept() {
-    localStorage.setItem("cookie-accepted", "1");
+    try { localStorage.setItem("cookie-accepted", "1"); } catch { /* Private browsing */ }
     setVisible(false);
   }
 
   return (
-    <div className="fixed bottom-5 right-5 left-5 md:left-auto z-[150] md:max-w-[480px] lg:max-w-[560px] bg-[#ebebeb] rounded-[10px] p-5 shadow-[0_5px_15px_rgba(0,0,0,0.08)]">
-      <p className="text-sm text-primary m-0 mb-4 leading-relaxed">
+    <div className="fixed bottom-2.5 right-2.5 left-2.5 md:bottom-5 md:right-5 md:left-auto z-[150] md:max-w-[480px] lg:max-w-[560px] bg-[#ebebeb] rounded-[10px] p-3 md:p-5 shadow-[0_5px_15px_rgba(0,0,0,0.08)]">
+      <p className="text-xs md:text-sm text-primary m-0 mb-2 md:mb-4 leading-snug md:leading-relaxed">
         Используя сайт, вы соглашаетесь на работу файлов cookie. Они помогают нам лучше настроить
         взаимодействие и поддерживать стабильное, понятное цифровое пространство. Обработка данных
         ведётся по{" "}

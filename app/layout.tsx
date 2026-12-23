@@ -1,22 +1,9 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { Unbounded, Montserrat } from "next/font/google";
+import "./fonts.css";
 import { SiteLayout } from "@/components/layout/SiteLayout";
 import { SITE } from "@/lib/constants";
 import "./globals.css";
-
-const unbounded = Unbounded({
-  subsets: ["latin", "cyrillic"],
-  variable: "--font-unbounded",
-  weight: ["300", "400", "500", "600", "700"],
-  display: "swap",
-});
-
-const montserrat = Montserrat({
-  subsets: ["latin", "cyrillic"],
-  variable: "--font-montserrat",
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   title: {
@@ -33,7 +20,7 @@ export default function RootLayout({
   children: ReactNode;
 }>) {
   return (
-    <html lang="ru" className={`${unbounded.variable} ${montserrat.variable}`}>
+    <html lang="ru">
       <body>
         <SiteLayout>{children}</SiteLayout>
       </body>

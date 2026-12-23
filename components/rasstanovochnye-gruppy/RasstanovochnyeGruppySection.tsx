@@ -234,9 +234,9 @@ export function RasstanovochnyeGruppySection() {
 
       <section className="ic-page__section ic-page__section--cream" id="signup">
         <div className="container-site">
-          <div className="bg-gradient-to-br from-primary to-[#5a5478] rounded-[20px] p-8 md:p-12 grid grid-cols-1 lg:grid-cols-2 gap-10 text-white">
+          <div className="bg-gradient-to-br from-primary to-[#5a5478] rounded-[20px] p-5 sm:p-8 md:p-12 grid grid-cols-1 lg:grid-cols-2 gap-10 text-white">
             <div>
-              <h2 className="font-heading text-[28px] m-0 mb-3">Записаться в расстановочную группу</h2>
+              <h2 className="font-heading text-[clamp(20px,6vw,28px)] m-0 mb-3">Записаться в расстановочную группу</h2>
               <p className="opacity-90 m-0 leading-relaxed">
                 Оставьте контакты — расскажем о формате, ближайших датах и поможем выбрать участие с запросом или
                 заместителем.

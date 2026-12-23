@@ -355,3 +355,13 @@
     color: #fff;
   }
 }
+
+@media (max-width: 639px) {
+  .topbar[data-compact="true"] { display: none; }
+  .topbar[data-compact="true"] + :global(.site-nav) .header { padding: 5px 0; }
+  .topbar[data-compact="true"] + :global(.site-nav) .shell {
+    width: calc(100% - 10px);
+    min-height: 80px;
+    padding-inline: 16px;
+  }
+}

@@ -64,8 +64,10 @@ function Search({
 }
 
 export function TopBar({ onCallbackClick }: HeaderProps) {
+  const path = usePathname();
+  const compact = ["/specialists", "/psychological-help", "/online-services"].includes(path) || path.startsWith("/teachers/");
   return (
-    <div className={styles.topbar}>
+    <div className={styles.topbar} data-compact={compact}>
       <div className={`container-site ${styles.topbarInner}`}>
         <Search />
         <a

@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState, type CSSProperties } from "react";
+import { useCallback, useState, type CSSProperties } from "react";
 import Image from "next/image";
 import { BASE_COURSE_REVIEWS } from "@/lib/base-course-data";
 
@@ -39,18 +39,16 @@ export function BaseCourseReviewsCarousel() {
     setActiveIndex((index) => (index + 1) % total);
   }, [total]);
 
-  useEffect(() => {
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "ArrowLeft") goPrev();
-      if (event.key === "ArrowRight") goNext();
-    };
-
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [goNext, goPrev]);
-
   return (
-    <div className="bc-reviews-carousel">
+    <div
+      className="bc-reviews-carousel"
+      role="group"
+      aria-label="Отзывы о курсе"
+      onKeyDown={(event) => {
+        if (event.key === "ArrowLeft") goPrev();
+        if (event.key === "ArrowRight") goNext();
+      }}
+    >
       <CarouselArrow direction="prev" onClick={goPrev} />
       <div className="bc-reviews-carousel__viewport" aria-live="polite">
         <ul className="bc-reviews-carousel__track">

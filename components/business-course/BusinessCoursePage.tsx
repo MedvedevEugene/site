@@ -370,6 +370,8 @@ export function BusinessCoursePage() {
             </div>
           </div>
         </section>
+        {/* Keep placeholder photographs and fictional testimonials out of production. */}
+        {process.env.NODE_ENV === "development" && (
         <section className={`${styles.light} ${styles.graduates}`}>
           <div className={styles.container}>
             <Heading label="Выпускники">
@@ -409,6 +411,7 @@ export function BusinessCoursePage() {
             </div>
           </div>
         </section>
+        )}
         <section className={styles.deeper}>
           <div className={`${styles.container} ${styles.diplomaGrid}`}>
             <div>

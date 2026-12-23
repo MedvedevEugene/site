@@ -4042,13 +4042,14 @@
     .ic-price-card__icon {
       top: 24px;
       right: 24px;
-      width: 80px;
-      height: 80px;
+      width: clamp(60px, 19vw, 80px);
+      height: clamp(60px, 19vw, 80px);
     }
 
     .ic-price-card__title {
-      font-size: 22px;
-      max-width: calc(100% - 92px);
+      font-size: clamp(18px, 5.6vw, 22px);
+      min-height: clamp(60px, 19vw, 80px);
+      max-width: calc(100% - clamp(72px, 23vw, 92px));
     }
 
     .ic-price-card__text {
@@ -4331,7 +4332,13 @@
       max-width: 100%;
       min-height: 0;
       margin-bottom: 16px;
-      padding-right: 80px;
+    }
+
+    .bc-hero__title::before {
+      content: "";
+      float: right;
+      width: 80px;
+      height: 72px;
     }
 
     .bc-hero__discount {
@@ -4702,6 +4709,15 @@
     .bc-reviews-carousel__slide.is-active {
       transform: translateX(-50%) scale(1);
     }
+  }
+
+  @media (max-width: 520px) {
+    .bc-reviews-carousel { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .bc-reviews-carousel__viewport { grid-area: 1 / 1 / 2 / -1; }
+    .bc-reviews-carousel__track { min-height: min(570px, 158vw); }
+    .bc-reviews-carousel__slide { width: min(361px, 100%); }
+    .bc-reviews-carousel__image { width: 100%; }
+    .bc-reviews-carousel__arrow:first-child { justify-self: end; }
   }
 
 /* Business course — lifeinstitute.ru/business-cource */

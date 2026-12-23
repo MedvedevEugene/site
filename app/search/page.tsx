@@ -17,12 +17,12 @@ export default async function SearchPage({
 
   return (
     <section className="py-8 md:py-12">
-      <div className="container-site">
+      <div className="container-site [overflow-wrap:anywhere]">
         <div className="text-sm text-muted mb-6">
           <Link href="/">Главная</Link> / Поиск
         </div>
         <h1 className="font-heading text-[clamp(28px,4vw,42px)] font-medium m-0 mb-4">Поиск</h1>
-        <form action="/search" method="get" className="site-search mb-8 max-w-xl">
+        <form action="/search" method="get" className="site-search mb-8">
           <div className="site-search__field">
             <input
               type="search"
