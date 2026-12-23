@@ -1,12 +1,11 @@
 "use client";
 
-import { useCallback, useLayoutEffect, useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { RESONANCE_CARDS } from "@/lib/site-data";
 
-const INITIAL_SNAP_INDEX = 0;
-const MAX_SNAP_INDEX = 2;
+
 
 function CarouselArrow({
   direction,
@@ -49,80 +48,39 @@ function CarouselArrow({
 export function ResonanceCarousel() {
   const trackRef = useRef<HTMLDivElement>(null);
   const dragRef = useRef({ active: false, startX: 0, scrollLeft: 0, moved: false });
-  const activeSnapIndexRef = useRef(INITIAL_SNAP_INDEX);
   const [dragging, setDragging] = useState(false);
-  const [activeSnapIndex, setActiveSnapIndex] = useState(INITIAL_SNAP_INDEX);
-
-  activeSnapIndexRef.current = activeSnapIndex;
-
-  const getCards = useCallback(() => {
-    const track = trackRef.current;
-    if (!track) return [];
-    return Array.from(track.querySelectorAll<HTMLElement>(".resonance-card"));
-  }, []);
-
-  const getScrollLeftForIndex = useCallback(
-    (index: number) => {
-      const track = trackRef.current;
-      const cards = getCards();
-      const card = cards[index];
-      if (!track || !card) return 0;
-
-      const target = card.offsetLeft - (track.clientWidth - card.offsetWidth) / 2;
-      const max = track.scrollWidth - track.clientWidth;
-      return Math.max(0, Math.min(target, max));
-    },
-    [getCards],
-  );
-
-  const scrollToSnapIndex = useCallback(
-    (index: number, behavior: ScrollBehavior = "smooth") => {
-      const track = trackRef.current;
-      if (!track) return;
-
-      const clamped = Math.max(INITIAL_SNAP_INDEX, Math.min(index, MAX_SNAP_INDEX));
-      const left = getScrollLeftForIndex(clamped);
-
-      if (behavior === "auto" || behavior === "instant") {
-        track.scrollLeft = left;
-      } else {
-        track.scrollTo({ left, behavior });
-      }
-
-      setActiveSnapIndex(clamped);
-    },
-    [getScrollLeftForIndex],
-  );
-
-  useLayoutEffect(() => {
-    scrollToSnapIndex(INITIAL_SNAP_INDEX, "auto");
-  }, [scrollToSnapIndex]);
+  const [edges, setEdges] = useState({ start: true, end: false });
 
   useLayoutEffect(() => {
     const track = trackRef.current;
     if (!track) return;
-
-    const syncPosition = () => {
-      scrollToSnapIndex(activeSnapIndexRef.current, "auto");
-    };
-
-    const observer = new ResizeObserver(syncPosition);
+    function update() {
+      if (!track) return;
+      const start = track.scrollLeft < 2;
+      const end = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
+      setEdges(old => old.start === start && old.end === end ? old : { start, end });
+    }
+    const observer = new ResizeObserver(update);
     observer.observe(track);
-    window.addEventListener("resize", syncPosition);
-
+    track.addEventListener("scroll", update, { passive: true });
+    update();
     return () => {
       observer.disconnect();
-      window.removeEventListener("resize", syncPosition);
+      track.removeEventListener("scroll", update);
     };
-  }, [scrollToSnapIndex]);
+  }, []);
 
-  function scroll(dir: -1 | 1) {
-    scrollToSnapIndex(activeSnapIndex + dir);
+  function scroll(direction: number) {
+    const track = trackRef.current;
+    if (!track) return;
+    const step = track.children[1]?.getBoundingClientRect().left - track.children[0]?.getBoundingClientRect().left;
+    if (step) track.scrollBy({ left: direction * step, behavior: "smooth" });
   }
 
   function onPointerDown(event: React.PointerEvent<HTMLDivElement>) {
     const track = trackRef.current;
-    if (!track || event.button !== 0) return;
+    dragRef.current.moved = false;
+    if (!track || event.button !== 0 || event.pointerType !== "mouse") return;
 
     dragRef.current = {
       active: true,
@@ -130,8 +88,6 @@ export function ResonanceCarousel() {
       scrollLeft: track.scrollLeft,
       moved: false,
     };
-    setDragging(true);
-    track.setPointerCapture(event.pointerId);
   }
 
   function onPointerMove(event: React.PointerEvent<HTMLDivElement>) {
@@ -139,7 +95,12 @@ export function ResonanceCarousel() {
     if (!track || !dragRef.current.active) return;
 
     const delta = event.clientX - dragRef.current.startX;
-    if (Math.abs(delta) > 4) dragRef.current.moved = true;
+    if (!dragRef.current.moved) {
+      if (Math.abs(delta) <= 5) return;
+      dragRef.current.moved = true;
+      track.setPointerCapture(event.pointerId);
+      setDragging(true);
+    }
     track.scrollLeft = dragRef.current.scrollLeft - delta;
   }
 
@@ -152,30 +113,14 @@ export function ResonanceCarousel() {
     if (track.hasPointerCapture(event.pointerId)) {
       track.releasePointerCapture(event.pointerId);
     }
-
-    let nearest = activeSnapIndex;
-    let minDistance = Infinity;
-
-    for (let index = INITIAL_SNAP_INDEX; index <= MAX_SNAP_INDEX; index += 1) {
-      const distance = Math.abs(track.scrollLeft - getScrollLeftForIndex(index));
-      if (distance < minDistance) {
-        minDistance = distance;
-        nearest = index;
-      }
-    }
-
-    scrollToSnapIndex(nearest);
   }
 
   function onCardClick(event: React.MouseEvent<HTMLAnchorElement>) {
-    if (dragRef.current.moved) {
+    if (event.detail > 0 && dragRef.current.moved) {
       event.preventDefault();
       dragRef.current.moved = false;
     }
   }
-
-  const canScrollPrev = activeSnapIndex > INITIAL_SNAP_INDEX;
-  const canScrollNext = activeSnapIndex < MAX_SNAP_INDEX;
 
   return (
     <section className="resonance-section">
@@ -195,6 +140,7 @@ export function ResonanceCarousel() {
           onPointerMove={onPointerMove}
           onPointerUp={endDrag}
           onPointerCancel={endDrag}
+          onPointerLeave={event => { if (!dragRef.current.moved) endDrag(event); }}
           onLostPointerCapture={() => {
             dragRef.current.active = false;
             setDragging(false);
@@ -215,7 +161,6 @@ export function ResonanceCarousel() {
                 className="object-cover"
                 sizes="(max-width: 480px) 280px, 360px"
                 draggable={false}
-                onLoad={() => scrollToSnapIndex(activeSnapIndexRef.current, "auto")}
               />
               <div className="resonance-card__filter" />
               <div className="resonance-card__content">
@@ -236,8 +181,8 @@ export function ResonanceCarousel() {
         </div>
 
         <div className="resonance-carousel__controls">
-          <CarouselArrow direction="prev" onClick={() => scroll(-1)} disabled={!canScrollPrev} />
-          <CarouselArrow direction="next" onClick={() => scroll(1)} disabled={!canScrollNext} />
+          <CarouselArrow direction="prev" onClick={() => scroll(-1)} disabled={edges.start} />
+          <CarouselArrow direction="next" onClick={() => scroll(1)} disabled={edges.end} />
         </div>
       </div>
     </section>

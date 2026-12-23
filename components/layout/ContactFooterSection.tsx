@@ -111,7 +111,7 @@ export function ContactFooterSection() {
     <section className={styles.lead} aria-labelledby="footer-lead-heading"><div><h2 id="footer-lead-heading">Не знаете, с чего начать?<br/>Поможем подобрать формат.</h2><p>Оставьте контакты — ответим в течение дня, поможем выбрать формат (личная терапия, группы, обучение, бизнес-курс), сориентируем по расписанию и стоимости.</p></div><FooterLeadForm/></section>
     <div className={styles.grid}>
       <div className={styles.brand}><Link href="/"><Image src="/images/site/tild3934-3966-4163-a230-616634613964__logo-white.svg" alt={`${SITE.name} — ${SITE.fullName}`} width={908} height={223}/></Link><p>Обучение системным расстановкам,<br/>психологическая помощь<br/>и практические инструменты<br/>для личных и профессиональных запросов</p>
-        <a className={styles.license} href="https://islod.obrnadzor.gov.ru/view/39855" target="_blank" rel="noopener noreferrer"><span>Государственная лицензия</span><span aria-hidden="true">↗</span></a>
+        <a className={styles.license} href="https://islod.obrnadzor.gov.ru/view/39855" target="_blank" rel="noopener noreferrer"><Image src="/images/coat-of-arms.svg" width="36" height="40" alt="" /><span>Государственная лицензия</span><span aria-hidden="true">↗</span></a>
       </div>
       <div className={styles.educationColumn}>
       <FooterLinks title="Обучение" className={styles.education} links={[{label:"Базовый курс по расстановкам",href:"/base-cource"},{label:"Бизнес-курс",href:"/business-cource"}]}/>

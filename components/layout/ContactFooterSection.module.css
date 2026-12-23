@@ -5,3 +5,17 @@
 @media(max-width:767px){.educationColumn,.helpColumn{display:contents}}
 .form .phoneField{width:min(100%,280px);height:40px;min-height:40px;border:0;border-radius:10px;overflow:hidden}.phoneField :global(.phone-country-input__select){min-height:40px;padding:0 8px;gap:6px;font-size:12px}.phoneField :global(.phone-country-input__field){min-height:40px;height:40px;padding:0 14px;font-size:13px}.phoneField :global(.phone-country-input__code){font-size:12px}.contactGrid{font-size:12px}
 @media(max-width:767px){.form .phoneField{width:100%}}
+
+.footer .license img { width: 36px; height: 40px; flex: none; object-fit: contain; }
+.license { padding: 10px 16px; font-size: 10px; font-weight: 500; line-height: 1.2; }
+.brand > p { font-size: 11px; color: #bebace; line-height: 1.2; }
+.linkGroup summary, .contacts h3 { font-family: var(--font-montserrat), sans-serif; font-weight: 500; }
+.contactGrid small, .legal { color: #bebace; }
+@media (min-width: 768px) {
+  .linkGroup nav { font-size: 14px; font-weight: 400; line-height: 1.2; gap: 12px; }
+  .legal { font-size: 10px; line-height: 1.25; }
+}
+@media (min-width: 768px) and (max-width: 1100px) {
+  .license { padding-inline: 8px; gap: 5px; }
+  .footer .license img { width: 26px; }
+}

@@ -11,6 +11,7 @@ import {
   type BusinessCoursePopupKind,
 } from "@/lib/business-course-data";
 import { BUSINESS_DESIGN as content } from "@/lib/business-course-design";
+import { HERO_SLIDES } from "@/lib/hero-slides";
 import { SITE } from "@/lib/constants";
 import styles from "./BusinessCoursePage.module.css";
 
@@ -370,48 +371,32 @@ export function BusinessCoursePage() {
             </div>
           </div>
         </section>
-        {/* Keep placeholder photographs and fictional testimonials out of production. */}
-        {process.env.NODE_ENV === "development" && (
         <section className={`${styles.light} ${styles.graduates}`}>
           <div className={styles.container}>
-            <Heading label="Выпускники">
-              Выпускники образовательных программ ИЖСИЗ
-            </Heading>
-            <p className={styles.demoNote}>
-              Демонстрационные изображения. Перед публикацией будут заменены фотографиями выпускников ИЖСИЗ.
-            </p>
-            <div className={styles.graduatePhotos} aria-label="Места для фотографий выпускников из макета">
-              {[1, 2, 3, 4].map((item) => (
-                <div key={item}>
-                  <span>DEMO · ЗАМЕНИТЬ ПЕРЕД ПУБЛИКАЦИЕЙ</span>
-                  <p>Фотография из макета</p>
-                </div>
+            <Heading label="Выпускники">Выпускники образовательных программ ИЖСИЗ</Heading>
+            <p className={styles.caption}>Выпускники программы по системным расстановкам</p>
+            <div className={styles.graduatePhotos}>
+              {HERO_SLIDES.slice(0, 4).map(({ id, portrait, author }) => (
+                <figure key={id}>
+                  <Image src={portrait} fill sizes="(max-width: 767px) 90vw, 280px" alt="" />
+                  <figcaption>{author}</figcaption>
+                </figure>
               ))}
             </div>
             <div className={styles.reviews}>
               <Heading label="Отзывы">Что говорят наши выпускники</Heading>
-              <p className={styles.demoNote}>
-                Демонстрационные сообщения для прототипа. Они не являются реальными отзывами.
-              </p>
               <div className={styles.reviewCards}>
-                {[
-                  ["Анна", "После обучения я стала гораздо яснее видеть структуру запроса клиента и перестала торопиться с интерпретациями."],
-                  ["Елена", "Очень ценным оказался формат практики и разборов. Теория сразу связывалась с реальными ситуациями."],
-                  ["Марина", "Обучение помогло собрать системное понимание бизнеса, а не смотреть отдельно на деньги, команду или собственника."],
-                  ["Ирина", "Особенно важной для меня стала поддержка в процессе обучения и возможность обсуждать профессиональные вопросы."],
-                  ["Ольга", "После программы появилось больше уверенности в том, как выстраивать работу с организационным запросом."],
-                ].map(([name, text]) => (
-                  <article key={name}>
-                    <h3><span>DEMO</span>{name}</h3>
-                    <p>{text}</p>
-                    <small>пример сообщения</small>
+                {HERO_SLIDES.slice(0, 6).map(({ id, author, quote }) => (
+                  <article key={id}>
+                    <h3><span aria-hidden="true">“</span>{author}</h3>
+                    <blockquote>{quote}</blockquote>
+                    <small>Программа по системным расстановкам</small>
                   </article>
                 ))}
               </div>
             </div>
           </div>
         </section>
-        )}
         <section className={styles.deeper}>
           <div className={`${styles.container} ${styles.diplomaGrid}`}>
             <div>

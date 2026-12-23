@@ -4,7 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { FAQ } from "@/components/ui/FAQ";
 import { ConsultationQuiz } from "@/components/individual-consultations/ConsultationQuiz";
-import { IcSpecialistsCarousel } from "@/components/individual-consultations/IcSpecialistsCarousel";
+import { SpecialistCarousel } from "@/components/specialists/SpecialistCarousel";
 import { AiToolsSection } from "@/components/tools/AiToolsSection";
 import { useCallbackPopup } from "@/components/layout/CallbackPopupContext";
 import {
@@ -166,9 +166,9 @@ export function IndividualConsultationsSection({ specialists }: IndividualConsul
 
       <section className="ic-page__section ic-page__section--specialists" id="specialists">
         <div className="container-site">
-          <h2 className="ic-page__title--center ic-page__title--specialists m-0">Наши специалисты</h2>
+          <h2 className="ic-page__title--center ic-page__title--specialists">Наши специалисты</h2>
         </div>
-        <IcSpecialistsCarousel specialists={specialists} />
+        <SpecialistCarousel specialists={specialists} />
       </section>
 
       <section className="ic-page__section ic-page__section--faq">

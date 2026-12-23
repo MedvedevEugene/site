@@ -8,7 +8,7 @@
   scroll-margin-top: 24px;
 }
 .inner {
-  width: min(1200px, calc(100% - 40px));
+  width: min(1160px, calc(100% - 40px));
   margin: auto;
 }
 .page h1,
@@ -222,8 +222,7 @@
   border-radius: 40px;
   padding: 80px 0;
   background:
-    url("/images/site/tild6261-6364-4433-b439-373732323034__Group_45.png") right -140px center / 480px auto no-repeat,
-    radial-gradient(circle at right center, #774bd9, transparent 30%),
+    radial-gradient(circle at 95% 76%, #e0fbff 0 18px, #b2d8ff 24px, #a4bef5 58px, #9e9ee9 59px 100px, #825bd8 102px 145px, #734bc7 146px, transparent 370px),
     #3b3758;
   color: white;
 }
@@ -247,82 +246,6 @@
 }
 .specialists .centerHeading > p {
   max-width: none;
-}
-.carousel {
-  position: relative;
-}
-.track {
-  display: flex;
-  gap: 40px;
-  overflow: auto;
-  scrollbar-width: none;
-  scroll-snap-type: x mandatory;
-}
-.track::-webkit-scrollbar {
-  display: none;
-}
-.specialist {
-  flex: 0 0 360px;
-  scroll-snap-align: start;
-  min-width: 0;
-}
-.specialist > div:first-child { aspect-ratio: 360 / 300; }
-.specialist > div:last-child { margin-top: -45px; min-height: 280px; padding: 28px 20px; }
-.specialist h3 { font-size: 20px; min-height: 0; margin-bottom: 18px; }
-.specialist ul { min-height: 0; margin-bottom: 24px; }
-.specialist li { font-size: 10px; padding: 7px 10px; }
-.specialist > div:last-child > p { font-size: 14px; }
-.specialist > div:last-child > a { font-size: 11px; padding: 12px 16px; }
-.portrait {
-  position: relative;
-  height: 300px;
-  border-radius: 20px 20px 0 0;
-  overflow: hidden;
-}
-.portrait img {
-  object-fit: cover;
-  object-position: top;
-}
-.specialistBody {
-  position: relative;
-  border-radius: 20px;
-  background: white;
-  padding: 28px 20px;
-  margin-top: -45px;
-}
-.specialistBody > p {
-  font-size: 14px;
-}
-.specialistBody .role {
-  display: inline-block;
-  border-radius: 24px;
-  background: #e3ddf8;
-  color: #63528e;
-  padding: 8px 10px;
-  font-size: 11px;
-}
-.carouselArrow {
-  position: absolute;
-  top: 50%;
-  z-index: 2;
-  width: 40px;
-  height: 40px;
-  background: #8c77e3;
-  color: white;
-  font-size: 28px;
-  border-radius: 50%;
-  transform: translateY(-50%);
-}
-.prev {
-  left: -20px;
-}
-.next {
-  right: -20px;
-}
-.specialistGrid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 24px;
 }
 .centerAction {
   text-align: center;
@@ -484,9 +407,7 @@
   .format h3 {
     font-size: 28px;
   }
-  .specialistGrid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+
 }
 @media (max-width: 767px) {
   .page {
@@ -635,41 +556,6 @@
   .specialists {
     border-radius: 0 0 24px 24px;
   }
-  .specialist {
-    flex-basis: min(280px, 100%);
-  }
-  .specialist > div:first-child { aspect-ratio: 280 / 250; }
-  .specialist > div:last-child { min-height: 270px; padding: 22px 16px; }
-  .specialist h3 { font-size: 18px; }
-  .specialist > div:last-child > p { font-size: 13px; }
-  .track {
-    gap: 20px;
-  }
-  .portrait {
-    height: 280px;
-  }
-  .specialistBody {
-    padding: 22px 16px;
-  }
-  .specialist h3 {
-    font-size: 18px;
-  }
-  .specialistBody .role {
-    font-size: 10px;
-  }
-  .carouselArrow {
-    width: 32px;
-    height: 32px;
-  }
-  .prev {
-    left: -12px;
-  }
-  .next {
-    right: -12px;
-  }
-  .specialistGrid {
-    grid-template-columns: 1fr;
-  }
   .event {
     grid-template-columns: 50px 1fr;
     gap: 16px;
@@ -735,8 +621,64 @@
     padding: 14px 18px;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .track {
-    scroll-behavior: auto;
-  }
+
+.mobileTitle { display: none; }
+.heroDescription > p { max-width: 485px; }
+.heroDescription .primary { min-height: 50px; padding-block: 14px; }
+.pick { isolation: isolate; }
+.pick::before {
+  content: ""; position: absolute; z-index: -1; width: 24%; height: 36px;
+  right: 5%; top: 76%; transform-origin: 100% 50%; transform: translateY(-50%) rotate(-26deg);
+  background: linear-gradient(90deg, transparent, #bffaff); border-radius: 50%; filter: blur(3px);
+}
+.pickInner { gap: 40px; align-items: center; }
+.specialists .centerHeading { margin-bottom: 32px; }
+.toolsGrid { gap: 40px; }
+.tools article { grid-template-columns: 60px 1fr; gap: 20px; padding: 28px 24px; }
+.tools img { width: 60px; }
+@media (min-width: 1101px) {
+  .hero { padding: 60px 0 70px; }
+  .heroInner { grid-template-columns: minmax(0,561px) minmax(0,434px); }
+  .heroCopy { align-self: start; padding-top: 52px; }
+  .heroInner { grid-template-rows: auto 1fr; }
+  .heroDescription { padding-bottom: 0; }
+  .formats { margin-inline: -20px; }
+  .format > p { max-width: 465px; }
+  .topics { gap: 16px; }
+  .topics li { font-size: 18px; padding: 12px 16px; gap: 12px; }
+  .courses { max-width: 960px; margin-inline: auto; }
+  .courses article { min-height: 325px; }
+}
+@media (max-width: 767px) {
+  .mobileTitle { display: inline; }
+  .desktopTitle { display: none; }
+  .hero { padding: 32px 0 36px; }
+  .heroCopy { padding: 0 10px; }
+  .heroDescription { padding-inline: 10px; }
+  .heroDescription .primary { margin-inline: -10px; width: calc(100% + 20px); }
+  .topics { gap: 8px; }
+  .topics li { padding: 9px 10px; gap: 7px; font-size: 12px; border-radius: 10px; }
+  .topics img { width: 16px; height: 16px; }
+  .format > a { width: 100%; justify-content: space-between; min-height: 42px; }
+  .format .primary { background: transparent; color: #272344; }
+  .pick { background-size: 100% 100%; background-image: radial-gradient(circle at 107% 74%, #bffaff, #875adb 16%, transparent 52%); }
+  .pick::before { width: 45%; right: -5%; height: 24px; }
+  .pickInner > div:last-child { max-width: none; }
+  .pick p { max-width: 85%; }
+  .tools article { grid-template-columns: 42px 1fr; padding: 20px 14px; gap: 12px; }
+  .tools img { width: 42px; }
+}
+
+@media (min-width: 768px) and (max-width: 1100px) {
+  .heroInner { grid-template-columns: 1.15fr 1fr; row-gap: 0; }
+  .heroImage { align-self: center; }
+  .pick { background-position: 70px center; background-repeat: no-repeat; }
+  .pickInner > div:last-child { padding-right: 56px; }
+}
+@media (max-width: 767px) {
+  .format h3 { font-size: 22px; }
+  .format p { font-size: 14px; }
+  .format .fit p { font-size: 13px; }
+  .section > .inner > .centerHeading { padding-inline: 10px; }
+  .specialists .centerHeading { margin-bottom: 24px; }
 }

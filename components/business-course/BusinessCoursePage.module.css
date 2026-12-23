@@ -1113,26 +1113,28 @@
 
 .graduates .heading { text-align: center; }
 .graduates h2 { margin: auto; max-width: 850px; }
-.demoNote { text-align: center; color: #777482; font-size: 13px; margin: -12px 0 34px !important; }
+.graduates .heading { margin-bottom: 20px; }
+.caption { color: #777482; font-size: 15px; text-align: center; padding-bottom: 32px; }
 .graduatePhotos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
-.graduatePhotos > div { aspect-ratio: 4 / 5; border-radius: 24px; background: #ece8f1; display: flex; flex-direction: column; align-items: center; padding: 16px; gap: 32px; }
-.graduatePhotos span { border-radius: 30px; background: #272637; color: white; padding: 9px 12px; font-size: 9px; text-align: center; }
-.graduatePhotos p { margin: auto; color: #777482; font-size: 13px; }
+.graduatePhotos figure { position: relative; margin: 0; aspect-ratio: 4 / 5; border-radius: 24px; overflow: hidden; background: linear-gradient(135deg,#ebe9f9,#c8c0de); }
+.graduatePhotos img { object-fit: cover; object-position: center top; padding-top: 58px; }
+.graduatePhotos figcaption { position: absolute; top: 16px; left: 16px; right: 16px; border-radius: 30px; background: #272637e6; color: white; padding: 8px; font-size: 12px; text-align: center; }
+.reviews .heading { margin-bottom: 48px; }
 .reviews { border-top: 1px solid #cfccd6; margin-top: 88px; padding-top: 72px; }
 .reviewCards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 14px; align-items: start; }
-.reviewCards article { background: white; border: 1px solid #d8d5df; border-radius: 24px 24px 24px 4px; padding: 24px; min-height: 230px; }
+.reviewCards article { display: flex; flex-direction: column; background: white; border: 1px solid #d8d5df; border-radius: 24px 24px 24px 4px; padding: 24px; min-height: 230px; }
 .reviewCards article:nth-child(3n + 2) { transform: translateY(32px); }
 .reviewCards h3 { display: flex; gap: 12px; align-items: center; font-size: 14px; margin-bottom: 24px; }
 .reviewCards h3 span { font-size: 9px; color: #6d43ca; background: #eee6fa; padding: 5px 8px; border-radius: 20px; }
-.reviewCards p { font-size: 14px; line-height: 1.35; }
-.reviewCards small { display: block; margin-top: 40px; color: #777482; font-size: 10px; }
+.reviewCards blockquote { margin: 0; border: 0; padding: 0; font-size: 14px; line-height: 1.35; }
+.reviewCards small { display: block; margin-top: auto; padding-top: 28px; color: #777482; font-size: 10px; }
 @media (max-width: 767px) {
   .graduatePhotos, .reviewCards { grid-template-columns: 1fr; }
-  .graduates .heading, .demoNote { text-align: left; }
-  .graduatePhotos > div { max-width: 400px; width: 100%; margin: auto; }
+  .graduates .heading, .caption { text-align: left; }
+  .graduatePhotos figure { max-width: 400px; width: 100%; margin: auto; }
   .reviews { margin-top: 60px; padding-top: 60px; }
   .reviewCards article:nth-child(3n + 2) { transform: none; }
-  .demoNote { font-size: 11px; }
+  .caption { font-size: 11px; }
 }
 
 @media (max-width: 900px) {
@@ -1150,4 +1152,19 @@
   .diplomaGrid h2 {
     font-size: 28px;
   }
+}
+
+.page .final {
+  background: radial-gradient(ellipse 52% 96% at 15% 106%, #8054d593, transparent 80%), #272637;
+}
+.page .footer {
+  background: radial-gradient(ellipse 44% 105% at 85% 115%, #7142ce88, transparent 85%), #272344;
+}
+@media (min-width: 768px) and (max-width: 960px) {
+  .graduatePhotos, .reviewCards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .reviewCards article:nth-child(3n + 2) { transform: none; }
+}
+
+@media (min-width: 768px) and (max-width: 900px) {
+  .page .cards h3 { font-size: 17px; }
 }

@@ -147,9 +147,9 @@ export function PhoneCountryInput({
           >
             <CountryFlag sprite={country.sprite} label={country.label} />
             <span className="phone-country-input__code">{country.code}</span>
-            <span className="phone-country-input__caret" aria-hidden="true">
-              ▾
-            </span>
+            <svg className="phone-country-input__caret" aria-hidden="true" viewBox="0 0 12 12" fill="none">
+              <path d={open ? "M2 8l4-4 4 4" : "M2 4l4 4 4-4"} stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
           </button>
         </div>
 

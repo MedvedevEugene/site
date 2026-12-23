@@ -911,7 +911,9 @@
   }
 
   .resonance-carousel__track {
-    @apply flex overflow-x-auto scroll-smooth pb-2 select-none;
+    @apply flex overflow-x-auto pb-2 select-none;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: var(--resonance-track-padding);
     gap: var(--resonance-card-gap);
     padding-inline: var(--resonance-track-padding);
     cursor: grab;
@@ -925,6 +927,7 @@
 
   .resonance-carousel__track--dragging {
     cursor: grabbing;
+    scroll-snap-type: none;
   }
 
   .resonance-carousel__track--dragging .resonance-card {
@@ -932,6 +935,7 @@
   }
 
   .resonance-card {
+    scroll-snap-align: start;
     @apply relative shrink-0 overflow-hidden;
     flex: 0 0 360px;
     width: 360px;
@@ -1276,9 +1280,14 @@
     font-size: 14px;
   }
 
+  .phone-country-input__select-wrap { display: flex; align-items: stretch; }
+  .phone-country-input__select { line-height: 1; justify-content: center; }
   .phone-country-input__caret {
-    font-size: 10px;
-    line-height: 1;
+    display: block;
+    flex: none;
+    width: 12px;
+    height: 12px;
+    align-self: center;
     opacity: 0.6;
   }
 
@@ -5084,3 +5093,8 @@
 .accessible-view a { text-decoration: underline; text-underline-offset: 3px; }
 .accessible-view :focus-visible { outline: 3px solid #111; outline-offset: 4px; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+@media (min-width: 1024px) and (max-width: 1250px) {
+  .ic-page__hero-actions .ic-page__btn--hero { font-size: 12px; padding: 12px 14px; white-space: normal; }
+  .ic-price-card__title { font-size: 25px; }
+}

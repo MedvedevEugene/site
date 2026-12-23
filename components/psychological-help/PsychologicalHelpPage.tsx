@@ -1,6 +1,5 @@
 "use client";
-import { useRef } from "react";
-import { SpecialistCard } from "@/components/specialists/SpecialistCard";
+import { SpecialistCarousel } from "@/components/specialists/SpecialistCarousel";
 import Link from "next/link";
 import Image from "next/image";
 import { useCallbackPopup } from "@/components/layout/CallbackPopupContext";
@@ -63,7 +62,7 @@ const tools = [
     title: "16 ассоциаций",
     text: "Исследуйте ассоциации вокруг важной темы и посмотрите, какие новые смысловые связи возникают в процессе.",
     href: "/16-associations",
-    icon: "/images/features/community.png",
+    icon: "/images/associations.svg",
   },
   {
     title: "Пирамида НЛУ",
@@ -91,16 +90,6 @@ export function PsychologicalHelpPage({
   heroImage: string;
 }) {
   const { openCallbackPopup } = useCallbackPopup();
-  const track = useRef<HTMLDivElement>(null);
-  const scroll = (direction: number) => {
-    const element = track.current;
-    const card = element?.firstElementChild as HTMLElement | null;
-    if (element && card)
-      element.scrollBy({
-        left: direction * (card.offsetWidth + (parseFloat(getComputedStyle(element).columnGap) || 0)),
-        behavior: "smooth",
-      });
-  };
   return (
     <div className={styles.page}>
       <section className={styles.hero}>
@@ -188,7 +177,7 @@ export function PsychologicalHelpPage({
                 </div>
                 <Link
                   href={format.href}
-                  className={styles.outline}
+                  className={index === 0 ? styles.primary : styles.outline}
                 >
                   {format.button}
                   <Arrow />
@@ -230,42 +219,15 @@ export function PsychologicalHelpPage({
       >
         <div className={styles.inner}>
           <div className={styles.centerHeading}>
-            <h2>Наши специалисты</h2>
+            <h2><span className={styles.desktopTitle}>Наши специалисты</span><span className={styles.mobileTitle}>Специалисты института</span></h2>
             <p>
               Психологи, расстановщики, преподаватели и ведущие практик
               института
             </p>
           </div>
-          <div className={styles.carousel}>
-            {specialists.length > 1 && (
-              <>
-                <button
-                  type="button"
-                  className={`${styles.carouselArrow} ${styles.prev}`}
-                  aria-label="Предыдущие специалисты"
-                  onClick={() => scroll(-1)}
-                >
-                  ‹
-                </button>
-                <button
-                  type="button"
-                  className={`${styles.carouselArrow} ${styles.next}`}
-                  aria-label="Следующие специалисты"
-                  onClick={() => scroll(1)}
-                >
-                  ›
-                </button>
-              </>
-            )}
-            <div
-              ref={track}
-              className={styles.track}
-            >
-              {specialists.map((specialist, index) => (
-                <SpecialistCard key={specialist.slug} specialist={specialist} featured={index === 0} className={styles.specialist} />
-              ))}
-            </div>
-          </div>
+        </div>
+        <SpecialistCarousel specialists={specialists} highlightFirst />
+        <div className={styles.inner}>
           <div className={styles.centerAction}>
             <Link href="/specialists" className={styles.outline}>Все специалисты</Link>
           </div>

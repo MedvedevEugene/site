@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 284">
+<defs>
+<linearGradient id="glass" x2=".95" y2="1"><stop stop-color="#fff"/><stop offset=".46" stop-color="#c1ccff"/><stop offset=".79" stop-color="#c2a6f6"/><stop offset="1" stop-color="#ffd9fc"/></linearGradient>
+<radialGradient id="bg"><stop stop-color="#fff"/><stop offset="1" stop-color="#eee9fa"/></radialGradient>
+</defs>
+<rect width="560" height="284" rx="18" fill="url(#bg)"/>
+<g font-family="Arial,sans-serif" fill="#58457d" text-anchor="middle" font-size="12">
+<text x="280" y="30" letter-spacing="2">16 АССОЦИАЦИЙ</text>
+<path d="M45 48.5 C105 48.5 70 55.0 130 55.0" fill="none" stroke="#bca9ed" stroke-width="2"/>
+<rect x="24.0" y="43.0" width="42" height="11" rx="3.6666666666666665" fill="url(#glass)" stroke="white"/>
+<path d="M45 61.5 C105 61.5 70 55.0 130 55.0" fill="none" stroke="#bca9ed" stroke-width="2"/>
+<rect x="24.0" y="56.0" width="42" height="11" rx="3.6666666666666665" fill="url(#glass)" stroke="white"/>
+<path d="M45 74.5 C105 74.5 70 81.0 130 81.0" fill="none" stroke="#bca9ed" stroke-width="2"/>
+<rect x="24.0" y="69.0" width="42" height="11" rx="3.6666666666666665" fill="url(#glass)" stroke="white"/>
+<path d="M45 87.5 C105 87.5 70 81.0 130 81.0" fill="none" stroke="#bca9ed" stroke-width="2"/>
+<rect x="24.0" y="82.0" width="42" height="11" rx="3.6666666666666665" fill="url(#glass)" stroke="white"/>
+<path d="M45 100.5 C105 100.5 70 107.0 130 107.0" fill="none" stroke="#bca9ed" stroke-width="2"/>
+<rect x="24.0" y="95.0" width="42" height="11" rx="3.6666666666666665" fill="url(#glass)" stroke="white"/>
+<path d="M45 113.5 C105 113.5 70 107.0 130 107.0" fill="none" stroke="#bca9ed" stroke-width="2"/>
+<rect x="24.0" y="108.0" width="42" height="11" rx="3.6666666666666665" fill="url(#glass)" stroke="white"/>
+<path d="M45 126.5 C105 126.5 70 133.0 130 133.0" fill="none" stroke="#bca9ed" stroke-width="2"/>
+<rect x="24.0" y="121.0" width="42" height="11" rx="3.6666666666666665" fill="url(#glass)" stroke="white"/>
+<path d="M45 139.5 C105 139.5 70 133.0 130 133.0" fill="none" stroke="#bca9ed" stroke-width="2"/>
+<rect x="24.0" y="134.0" width="42" height="11" rx="3.6666666666666665" fill="url(#glass)" stroke="white"/>
+<path d="M45 152.5 C105 152.5 70 159.0 130 159.0" fill="none" stroke="#bca9ed" stroke-width="2"/>
+<rect x="24.0" y="147.0" width="42" height="11" rx="3.6666666666666665" fill="url(#glass)" stroke="white"/>
+<path d="M45 165.5 C105 165.5 70 159.0 130 159.0" fill="none" stroke="#bca9ed" stroke-width="2"/>
+<rect x="24.0" y="160.0" width="42" height="11" rx="3.6666666666666665" fill="url(#glass)" stroke="white"/>
+<path d="M45 178.5 C105 178.5 70 185.0 130 185.0" fill="none" stroke="#bca9ed" stroke-width="2"/>
+<rect x="24.0" y="173.0" width="42" height="11" rx="3.6666666666666665" fill="url(#glass)" stroke="white"/>
+<path d="M45 191.5 C105 191.5 70 185.0 130 185.0" fill="none" stroke="#bca9ed" stroke-width="2"/>
+<rect x="24.0" y="186.0" width="42" height="11" rx="3.6666666666666665" fill="url(#glass)" stroke="white"/>
+<path d="M45 204.5 C105 204.5 70 211.0 130 211.0" fill="none" stroke="#bca9ed" stroke-width="2"/>
+<rect x="24.0" y="199.0" width="42" height="11" rx="3.6666666666666665" fill="url(#glass)" stroke="white"/>
+<path d="M45 217.5 C105 217.5 70 211.0 130 211.0" fill="none" stroke="#bca9ed" stroke-width="2"/>
+<rect x="24.0" y="212.0" width="42" height="11" rx="3.6666666666666665" fill="url(#glass)" stroke="white"/>
+<path d="M45 230.5 C105 230.5 70 237.0 130 237.0" fill="none" stroke="#bca9ed" stroke-width="2"/>
+<rect x="24.0" y="225.0" width="42" height="11" rx="3.6666666666666665" fill="url(#glass)" stroke="white"/>
+<path d="M45 243.5 C105 243.5 70 237.0 130 237.0" fill="none" stroke="#bca9ed" stroke-width="2"/>
+<rect x="24.0" y="238.0" width="42" height="11" rx="3.6666666666666665" fill="url(#glass)" stroke="white"/>
+<text x="45" y="270">16</text>
+<path d="M130 55.0 C190 55.0 170 68.0 230 68.0" fill="none" stroke="#bca9ed" stroke-width="2"/>
+<rect x="104.0" y="44.5" width="52" height="21" rx="7.0" fill="url(#glass)" stroke="white"/>
+<path d="M130 81.0 C190 81.0 170 68.0 230 68.0" fill="none" stroke="#bca9ed" stroke-width="2"/>
+<rect x="104.0" y="70.5" width="52" height="21" rx="7.0" fill="url(#glass)" stroke="white"/>
+<path d="M130 107.0 C190 107.0 170 120.0 230 120.0" fill="none" stroke="#bca9ed" stroke-width="2"/>
+<rect x="104.0" y="96.5" width="52" height="21" rx="7.0" fill="url(#glass)" stroke="white"/>
+<path d="M130 133.0 C190 133.0 170 120.0 230 120.0" fill="none" stroke="#bca9ed" stroke-width="2"/>
+<rect x="104.0" y="122.5" width="52" height="21" rx="7.0" fill="url(#glass)" stroke="white"/>
+<path d="M130 159.0 C190 159.0 170 172.0 230 172.0" fill="none" stroke="#bca9ed" stroke-width="2"/>
+<rect x="104.0" y="148.5" width="52" height="21" rx="7.0" fill="url(#glass)" stroke="white"/>
+<path d="M130 185.0 C190 185.0 170 172.0 230 172.0" fill="none" stroke="#bca9ed" stroke-width="2"/>
+<rect x="104.0" y="174.5" width="52" height="21" rx="7.0" fill="url(#glass)" stroke="white"/>
+<path d="M130 211.0 C190 211.0 170 224.0 230 224.0" fill="none" stroke="#bca9ed" stroke-width="2"/>
+<rect x="104.0" y="200.5" width="52" height="21" rx="7.0" fill="url(#glass)" stroke="white"/>
+<path d="M130 237.0 C190 237.0 170 224.0 230 224.0" fill="none" stroke="#bca9ed" stroke-width="2"/>
+<rect x="104.0" y="226.5" width="52" height="21" rx="7.0" fill="url(#glass)" stroke="white"/>
+<text x="130" y="270">8</text>
+<path d="M230 68.0 C290 68.0 280 94.0 340 94.0" fill="none" stroke="#bca9ed" stroke-width="2"/>
+<rect x="197.0" y="51.0" width="66" height="34" rx="11.333333333333334" fill="url(#glass)" stroke="white"/>
+<path d="M230 120.0 C290 120.0 280 94.0 340 94.0" fill="none" stroke="#bca9ed" stroke-width="2"/>
+<rect x="197.0" y="103.0" width="66" height="34" rx="11.333333333333334" fill="url(#glass)" stroke="white"/>
+<path d="M230 172.0 C290 172.0 280 198.0 340 198.0" fill="none" stroke="#bca9ed" stroke-width="2"/>
+<rect x="197.0" y="155.0" width="66" height="34" rx="11.333333333333334" fill="url(#glass)" stroke="white"/>
+<path d="M230 224.0 C290 224.0 280 198.0 340 198.0" fill="none" stroke="#bca9ed" stroke-width="2"/>
+<rect x="197.0" y="207.0" width="66" height="34" rx="11.333333333333334" fill="url(#glass)" stroke="white"/>
+<text x="230" y="270">4</text>
+<path d="M340 94.0 C400 94.0 417 146.0 477 146.0" fill="none" stroke="#bca9ed" stroke-width="2"/>
+<rect x="297.5" y="72.0" width="85" height="44" rx="14.666666666666666" fill="url(#glass)" stroke="white"/>
+<path d="M340 198.0 C400 198.0 417 146.0 477 146.0" fill="none" stroke="#bca9ed" stroke-width="2"/>
+<rect x="297.5" y="176.0" width="85" height="44" rx="14.666666666666666" fill="url(#glass)" stroke="white"/>
+<text x="340" y="270">2</text>
+<rect x="422.0" y="117.0" width="110" height="58" rx="19.333333333333332" fill="url(#glass)" stroke="white"/>
+<text x="477" y="150">Итоговое слово</text>
+<text x="477" y="270">1</text>
+</g></svg>
