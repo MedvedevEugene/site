@@ -1,6 +1,8 @@
 export type SpecialistProfile = {
   slug: string; name: string; role: string; photo: string | null;
   tags: string[]; summary: string; bio: string; services: string[];
+  instituteRoles?: string[];
+  education?: { year: string; title: string; organization: string }[];
 };
 const gentlePractice = "Работаю глубоко и бережно. Создаю тёплое терапевтичное пространство, в котором клиенту комфортно раскрыться для качественной работы, при этом не тяну клиента в те темы, с которыми он не готов работать.";
 // Тексты карточек — из макета «Специалисты ИЖСИЗ», страница «Для Жени».
@@ -50,9 +52,11 @@ export const SPECIALIST_PROFILES: SpecialistProfile[] = [
 ];
 export const EXTRA_SPECIALIST_PROFILES: SpecialistProfile[] = [{
   slug: "svetlana-elistratova", name: "Светлана Елистратова", role: "Заместитель учебной части, преподаватель, расстановщик, терапевт",
-  photo: "/images/hero/portraits/svetlana-elistratova.png", tags: ["Преподаватель", "Расстановщик", "Терапевт"],
-  summary: "Преподаватель базового курса, расстановщик.", bio: "Преподаватель базового курса, расстановщик.",
-  services: ["Обучение расстановкам", "Психологическое консультирование"],
+  photo: "/images/hero/portraits/svetlana-elistratova.png", tags: ["Психолог-расстановщик", "Куратор ИЖСИЗ"],
+  summary: "Работает в системном и телесно-ориентированном подходе. Ведёт индивидуальную и групповую работу, диагностики и расстановки.",
+  bio: "Светлана работает с индивидуальными запросами и расстановочными процессами. В работе уделяет внимание системному контексту, чувствам и телесным реакциям.",
+  services: ["Партнёрские отношения", "Внутренний ребёнок", "Родовые динамики", "Деньги и профессиональная реализация", "Контакт с телом и чувствами", "Женская идентичность и самоощущение"],
+  instituteRoles: ["Куратор обучающих потоков", "Ведущая диагностик и расстановок", "Автор и ведущая практик", "Автор материалов и расстановочных алгоритмов", "Ведущая практики «Рододар»", "Выпускница 4-го потока"],
 }];
 export function getDefaultSpecialist(slug: string) {
   return [...SPECIALIST_PROFILES, ...EXTRA_SPECIALIST_PROFILES].find(s => s.slug === slug);

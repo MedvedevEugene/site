@@ -3,7 +3,8 @@ import { cookies } from "next/headers";
 import { prisma } from "@/lib/db";
 import { isAdminEmail, resolveUserRole, type UserRole } from "@/lib/admin-access";
 
-export const USER_SESSION_COOKIE = "izhsiz_user";
+import { USER_SESSION_COOKIE } from "./auth-constants";
+export { USER_SESSION_COOKIE } from "./auth-constants";
 
 export type UserSession = {
   id: string;

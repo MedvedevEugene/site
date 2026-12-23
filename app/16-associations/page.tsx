@@ -1,6 +1,4 @@
-import type { Metadata } from "next";
-import { SixteenAssociationsExperience } from "@/components/tools/SixteenAssociationsExperience";
-export const metadata: Metadata = { title: "16 ассоциаций" };
-export default function SixteenAssociationsPage() {
-  return <SixteenAssociationsExperience />;
-}
+import { SixteenAssociationsLanding } from "@/components/tools/SixteenAssociationsLanding";
+import { createPageMetadata } from "@/components/ui/PageShell";
+export const metadata = createPageMetadata("16 ассоциаций");
+export default function AssociationsPage() { return <SixteenAssociationsLanding />; }

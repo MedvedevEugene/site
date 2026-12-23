@@ -142,7 +142,7 @@ export function BusinessCoursePage() {
                 бизнес-запросами.
               </p>
               <p className={styles.gift}>
-                <span aria-hidden="true">◇</span> Персональный продающий сайт
+                <span aria-hidden="true" /> Персональный продающий сайт
                 выпускника входит в программу
               </p>
               <div className={styles.actions}>
@@ -168,7 +168,7 @@ export function BusinessCoursePage() {
             </div>
             <Image
               className={styles.heroPhoto}
-              src={authorImage}
+              src={BUSINESS_COURSE_IMAGES.heroBg}
               alt="Анастасия Быковская — автор программы"
               width={560}
               height={692}
@@ -177,7 +177,7 @@ export function BusinessCoursePage() {
             />
           </div>
         </section>
-        <section className={styles.light}>
+        <section className={`${styles.light} ${styles.system}`}>
           <div className={styles.container}>
             <Heading label="Системный взгляд">
               Когда бизнес-задача оказывается глубже, чем кажется
@@ -367,6 +367,45 @@ export function BusinessCoursePage() {
               <p className={styles.authorNote}>
                 Системный подход + реальный корпоративный опыт
               </p>
+            </div>
+          </div>
+        </section>
+        <section className={`${styles.light} ${styles.graduates}`}>
+          <div className={styles.container}>
+            <Heading label="Выпускники">
+              Выпускники образовательных программ ИЖСИЗ
+            </Heading>
+            <p className={styles.demoNote}>
+              Демонстрационные изображения. Перед публикацией будут заменены фотографиями выпускников ИЖСИЗ.
+            </p>
+            <div className={styles.graduatePhotos} aria-label="Места для фотографий выпускников из макета">
+              {[1, 2, 3, 4].map((item) => (
+                <div key={item}>
+                  <span>DEMO · ЗАМЕНИТЬ ПЕРЕД ПУБЛИКАЦИЕЙ</span>
+                  <p>Фотография из макета</p>
+                </div>
+              ))}
+            </div>
+            <div className={styles.reviews}>
+              <Heading label="Отзывы">Что говорят наши выпускники</Heading>
+              <p className={styles.demoNote}>
+                Демонстрационные сообщения для прототипа. Они не являются реальными отзывами.
+              </p>
+              <div className={styles.reviewCards}>
+                {[
+                  ["Анна", "После обучения я стала гораздо яснее видеть структуру запроса клиента и перестала торопиться с интерпретациями."],
+                  ["Елена", "Очень ценным оказался формат практики и разборов. Теория сразу связывалась с реальными ситуациями."],
+                  ["Марина", "Обучение помогло собрать системное понимание бизнеса, а не смотреть отдельно на деньги, команду или собственника."],
+                  ["Ирина", "Особенно важной для меня стала поддержка в процессе обучения и возможность обсуждать профессиональные вопросы."],
+                  ["Ольга", "После программы появилось больше уверенности в том, как выстраивать работу с организационным запросом."],
+                ].map(([name, text]) => (
+                  <article key={name}>
+                    <h3><span>DEMO</span>{name}</h3>
+                    <p>{text}</p>
+                    <small>пример сообщения</small>
+                  </article>
+                ))}
+              </div>
             </div>
           </div>
         </section>

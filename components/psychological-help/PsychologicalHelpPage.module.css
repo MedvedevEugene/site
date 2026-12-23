@@ -1,4 +1,5 @@
 .page {
+  font-family: var(--font-montserrat), sans-serif;
   color: #3b3758;
   font-size: 16px;
   line-height: 1.3;
@@ -69,25 +70,29 @@
 }
 .hero {
   background: url("/images/hero/cloud-bg.png") center/cover no-repeat;
-  padding: 60px 0 70px;
+  padding: 80px 0;
 }
 .heroInner {
   width: min(1160px, calc(100% - 40px));
   margin: auto;
   display: grid;
-  grid-template-columns: 1.25fr 1fr;
-  column-gap: 100px;
-  grid-template-rows: 1fr 1fr;
+  grid-template-columns: minmax(0, 561px) minmax(0, 434px);
+  justify-content: start;
+  column-gap: 126px;
+  grid-template-rows: auto auto;
   align-items: end;
 }
 .heroCopy {
   grid-column: 1;
   grid-row: 1;
+  align-self: end;
 }
+.heroCopy h1 { max-width: 508px; margin-bottom: 16px; }
 .heroDescription {
   grid-column: 1;
   grid-row: 2;
   align-self: start;
+  padding-bottom: 80px;
 }
 .heroDescription > p {
   font-size: 18px;
@@ -167,7 +172,7 @@
   padding: 32px;
   border-radius: 24px;
   background: #f9f8e8;
-  min-height: 490px;
+  min-height: 493px;
 }
 .formatMeta {
   display: flex;
@@ -217,14 +222,8 @@
   border-radius: 40px;
   padding: 80px 0;
   background:
-    radial-gradient(
-      circle at 99% 85%,
-      #bffaff 0 2%,
-      #aaa5f7 3% 5%,
-      #9885e9 6% 8%,
-      #774bd9 12%,
-      transparent 27%
-    ),
+    url("/images/site/tild6261-6364-4433-b439-373732323034__Group_45.png") right -140px center / 480px auto no-repeat,
+    radial-gradient(circle at right center, #774bd9, transparent 30%),
     #3b3758;
   color: white;
 }
@@ -263,10 +262,17 @@
   display: none;
 }
 .specialist {
-  flex: 0 0 268px;
+  flex: 0 0 360px;
   scroll-snap-align: start;
   min-width: 0;
 }
+.specialist > div:first-child { aspect-ratio: 360 / 300; }
+.specialist > div:last-child { margin-top: -45px; min-height: 280px; padding: 28px 20px; }
+.specialist h3 { font-size: 20px; min-height: 0; margin-bottom: 18px; }
+.specialist ul { min-height: 0; margin-bottom: 24px; }
+.specialist li { font-size: 10px; padding: 7px 10px; }
+.specialist > div:last-child > p { font-size: 14px; }
+.specialist > div:last-child > a { font-size: 11px; padding: 12px 16px; }
 .portrait {
   position: relative;
   height: 300px;
@@ -393,7 +399,8 @@
   display: grid;
   grid-template-columns: 76px 1fr;
   gap: 18px;
-  padding: 30px;
+  padding: 32px;
+  min-height: 185px;
   background: white;
   border: 1px solid #e7e7e7;
   border-radius: 20px;
@@ -418,7 +425,7 @@
   padding: 6px 0;
 }
 .courses {
-  max-width: 960px;
+  max-width: 940px;
   margin: auto;
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -464,6 +471,7 @@
   .heroDescription > p {
     font-size: 16px;
   }
+  .heroDescription { padding-bottom: 0; }
   .splitHeading,
   .pickInner,
   .toolsGrid {
@@ -510,9 +518,10 @@
   .heroCopy h1 {
     font-size: 28px;
   }
+  .heroCopy { padding-inline: 6px; }
   .heroImage {
     aspect-ratio: 300/170;
-    border-radius: 24px 24px 24px 0;
+    border-radius: 20px 20px 20px 0;
     margin: 4px 0 24px;
   }
   .heroImage img {
@@ -521,6 +530,7 @@
   .heroDescription > p {
     font-size: 16px;
   }
+  .heroDescription { padding-bottom: 0; }
   .heroDescription .primary {
     width: 100%;
     padding: 15px;
@@ -628,6 +638,10 @@
   .specialist {
     flex-basis: min(280px, 100%);
   }
+  .specialist > div:first-child { aspect-ratio: 280 / 250; }
+  .specialist > div:last-child { min-height: 270px; padding: 22px 16px; }
+  .specialist h3 { font-size: 18px; }
+  .specialist > div:last-child > p { font-size: 13px; }
   .track {
     gap: 20px;
   }

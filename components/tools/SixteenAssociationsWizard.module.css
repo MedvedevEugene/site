@@ -102,7 +102,24 @@
   border-radius: 8px;
 }
 .workspace button:disabled {
-  opacity: 0.5;
+  opacity: 1;
+  cursor: not-allowed;
+}
+.workspace .advance {
+  background: #272344;
+  border-color: #272344;
+  color: #fff;
+  opacity: 1;
+}
+.workspace .advance:hover:not(:disabled) {
+  background: #7b57e4;
+  border-color: #7b57e4;
+  color: #fff;
+}
+.workspace .advance:disabled {
+  background: #272344;
+  border-color: #272344;
+  color: #fff;
 }
 .workspace .final {
   text-align: center;
@@ -155,3 +172,11 @@
     font-size: 11px;
   }
 }
+.workspace{max-width:1240px;width:calc(100% - 48px);background:#f8f6e8;margin:40px auto 60px}.workspaceHeading{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:40px}.workspaceHeading>div{display:flex;gap:24px;align-items:center}.workspaceHeading strong{font-size:15px}.workspaceHeading span{font-size:14px}.workspaceHeading button{font-family:inherit;font-size:13px}.workspace h3{font-family:var(--font-montserrat),sans-serif}.wordsHint{grid-column:1/-1;background:#f7f3fc;border:1px solid #dfd4f0;border-radius:14px;padding:14px;font-size:13px;color:#827a91;margin:0 0 6px}.workspace .words{grid-auto-flow:column;grid-template-rows:auto repeat(8,auto);border-radius:24px;border:1px solid #e5e1e9;padding:24px;gap:10px 22px}.word span{color:#827a91}.workspace input{border-radius:14px}.filled{text-align:right;font-size:13px;color:#827a91;margin-bottom:15px}.resultActions{display:flex;flex-wrap:wrap;gap:12px;margin:24px auto;max-width:900px;padding:0 16px}.resultActions button,.resultActions a{padding:14px 20px;border:1px solid #29253f;border-radius:10px;background:#fff;font-size:13px}.resultActions button:disabled{opacity:.5}
+@media(max-width:650px){.workspace{margin:0 16px 40px;max-width:calc(100% - 32px)}.workspaceHeading{align-items:start;gap:10px}.workspaceHeading>div{flex-direction:column;align-items:start;gap:8px}.workspaceHeading button{padding:10px;font-size:11px;max-width:135px}.workspace .words{grid-auto-flow:row;grid-template-rows:none;padding:16px;gap:12px}.wordsHint{font-size:12px}.workspace h3{font-size:24px}}
+.resultPage{max-width:1240px;width:calc(100% - 48px);margin:40px auto 60px}
+@media(max-width:650px){.resultPage{width:calc(100% - 32px);margin-bottom:40px}}
+
+.query{color:#7145cb;text-transform:uppercase;font-size:11px;letter-spacing:.05em;margin-bottom:16px}.word input{min-width:0;width:100%}.pair span{overflow-wrap:anywhere}.workspaceHeading span{overflow-wrap:anywhere}.resultActions{max-width:none;padding:0}.resultActions button:hover{color:#7145cb;border-color:#7145cb}@media(max-width:650px){.workspace{width:calc(100% - 32px)}.workspaceHeading{margin-bottom:28px}.workspace .final{padding:24px 16px}.workspace .final input{width:100%}}
+/* The white practice frames beside the introductory page in Figma. */
+.workspace{max-width:1200px;width:calc(100% - 48px);background:#fff;border-radius:0;padding:0;margin:56px auto 100px}.workspaceHeading>div{display:flex;flex-direction:column;align-items:start;gap:8px}.workspaceHeading strong{font-size:11px;font-weight:400;color:#827a91}.workspaceHeading span{font-size:15px;font-weight:600}.workspaceHeading{margin-bottom:40px}.progress li{border-top-width:2px;font-size:10px}.workspace h3{font-size:28px}.workspace .pair{border:1px solid #e7e0ef;border-radius:14px;padding:20px}.pair span{align-self:start;background:#f7f3fc;border-radius:8px;padding:5px 10px;font-size:12px}.workspace .final{border:1px solid #e7e0ef;border-radius:20px}.actions{justify-content:center}.actions button:last-child{margin-left:0}.workspace .words{padding:24px;gap:10px 22px}.workspace input{min-height:44px;border-radius:10px;font-size:13px}.wordsHint{font-size:12px;padding:12px;border-radius:10px}.filled{font-size:11px}.workspaceHeading button{font-size:11px;padding:10px 14px}@media(max-width:650px){.workspace{width:calc(100% - 32px);max-width:none;margin:32px auto 48px;padding:0}.workspace h3{font-size:22px}.workspace .words{padding:14px}.workspace .pair{padding:16px}.workspaceHeading{margin-bottom:28px}.workspaceHeading span{font-size:13px}.progress li{font-size:9px}.actions{justify-content:space-between}.workspaceHeading button{font-size:10px}.workspace .final h3{font-size:22px}}

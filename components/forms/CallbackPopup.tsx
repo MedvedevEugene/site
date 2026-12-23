@@ -11,6 +11,7 @@ import { buildFullPhoneNumber } from "@/lib/phone-format";
 import { DEFAULT_PHONE_COUNTRY } from "@/lib/phone-countries";
 import { ContactMethodPicker } from "@/components/forms/ContactMethodPicker";
 import { getPhoneCountryByIso, PhoneCountryInput } from "@/components/forms/PhoneCountryInput";
+import { useModal } from "./useModal";
 
 interface CallbackPopupProps {
   open: boolean;
@@ -20,12 +21,7 @@ interface CallbackPopupProps {
 
 function CloseIcon() {
   return (
-    <svg width="23" height="23" viewBox="0 0 23 23" aria-hidden="true">
-      <g fill="#fff" fillRule="evenodd">
-        <rect transform="translate(11.314 11.314) rotate(-45)" x="10.314" y="-3.686" width="2" height="30" />
-        <rect transform="translate(11.314 11.314) rotate(-315)" x="10.314" y="-3.686" width="2" height="30" />
-      </g>
-    </svg>
+    <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19" /></svg>
   );
 }
 
@@ -37,28 +33,19 @@ export function CallbackPopup({ open, onClose, variant = "default" }: CallbackPo
   const [phoneValue, setPhoneValue] = useState("");
   const [phoneCountryIso, setPhoneCountryIso] = useState(DEFAULT_PHONE_COUNTRY.iso);
   const variantConfig = CALLBACK_POPUP_VARIANTS[variant] ?? DEFAULT_CALLBACK_POPUP_VARIANT;
+  const dialogRef = useModal(open, onClose);
 
   useEffect(() => {
     if (!open) {
       setSent(false);
+      setError(false);
       setContactMethod("phone");
       setPhoneValue("");
       setPhoneCountryIso(DEFAULT_PHONE_COUNTRY.iso);
       return;
     }
 
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") onClose();
-    };
-
-    document.body.style.overflow = "hidden";
-    window.addEventListener("keydown", onKeyDown);
-
-    return () => {
-      document.body.style.overflow = "";
-      window.removeEventListener("keydown", onKeyDown);
-    };
-  }, [open, onClose]);
+  }, [open]);
 
   if (!open) return null;
 
@@ -103,8 +90,8 @@ export function CallbackPopup({ open, onClose, variant = "default" }: CallbackPo
   const textPlaceholder = CONTACT_METHOD_PLACEHOLDERS[contactMethod];
 
   return (
-    <div className="callback-popup" role="dialog" aria-modal="true" aria-label={variantConfig.ariaLabel}>
-      <button type="button" className="callback-popup__overlay" aria-label="Закрыть" onClick={onClose} />
+    <div ref={dialogRef} tabIndex={-1} className="callback-popup" role="dialog" aria-modal="true" aria-label={variantConfig.ariaLabel}>
+      <button type="button" tabIndex={-1} className="callback-popup__overlay" aria-label="Закрыть" onClick={onClose} />
       <button type="button" className="callback-popup__close" aria-label="Закрыть диалоговое окно" onClick={onClose}>
         <CloseIcon />
       </button>

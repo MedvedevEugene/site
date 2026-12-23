@@ -58,10 +58,11 @@ export function PhoneCountryInput({
     function updateDropdownPosition() {
       if (!selectRef.current) return;
       const rect = selectRef.current.getBoundingClientRect();
+      const width = Math.min(Math.max(rect.width, 320), window.innerWidth - 16);
       setDropdownStyle({
         top: rect.bottom + 4,
-        left: rect.left,
-        width: Math.max(rect.width, 320),
+        left: Math.max(8, Math.min(rect.left, window.innerWidth - width - 8)),
+        width,
       });
     }
 

@@ -7,15 +7,26 @@ type Session = { id: string; tool: string; createdAt: string; status: string };
 export function SixteenAssociationsExperience() {
   const [query, setQuery] = useState("");
   const [started, setStarted] = useState(false);
+  const [resumeDraft, setResumeDraft] = useState(false);
+  const [draftQuery, setDraftQuery] = useState<string | null>(null);
+  const [draftDone, setDraftDone] = useState(false);
+  function refreshDraft() { try { const draft = JSON.parse(localStorage.getItem("izhsiz-associations-draft") || "null"); setDraftDone(draft?.done === true); setDraftQuery(typeof draft?.query === "string" ? draft.query : null); } catch { setDraftQuery(null); } }
+  useEffect(refreshDraft, []);
   const [sessions, setSessions] = useState<Session[]>([]);
   const [historyState, setHistoryState] = useState<
     "loading" | "ready" | "guest" | "error"
   >("loading");
   useEffect(() => {
     const controller = new AbortController();
-    fetch("/api/account/sessions", { signal: controller.signal })
+    fetch("/api/auth/me", { signal: controller.signal })
+      .then(async response => {
+        if (!response.ok) throw new Error("Authentication check failed");
+        const auth = await response.json();
+        if (!auth.user) return null;
+        return fetch("/api/account/sessions", { signal: controller.signal });
+      })
       .then(async (r) => {
-        if (r.status === 401) {
+        if (!r || r.status === 401) {
           setHistoryState("guest");
           return;
         }
@@ -35,65 +46,43 @@ export function SixteenAssociationsExperience() {
   }, []);
   function start(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (query.trim().length >= 2) setStarted(true);
+    if (query.trim().length >= 2) { setResumeDraft(false); setStarted(true); }
   }
-  if (started)
-    return (
-      <>
-        <div className={styles.practiceHeader}>
-          <Link
-            href="/16-associations"
-            onClick={(e) => {
-              e.preventDefault();
-              setStarted(false);
-            }}
-          >
-            ← К началу
-          </Link>
-          <h1>16 ассоциаций</h1>
-        </div>
-        <SixteenAssociationsWizard initialQuery={query.trim()} />
-      </>
-    );
+  if (started) return <SixteenAssociationsWizard initialQuery={query.trim()} resumeDraft={resumeDraft} onExit={() => { setStarted(false); refreshDraft(); }} />;
   return (
     <div className={styles.page}>
-      <nav className={styles.breadcrumbs} aria-label="Хлебные крошки">
-        <Link href="/">Главная</Link> ·{" "}
-        <Link href="/psychological-help#online-tools">Онлайн-сервисы</Link> · 16
-        ассоциаций
-      </nav>
       <section className={styles.hero}>
         <div>
-          <p className={styles.eyebrow}>Самостоятельное исследование</p>
+          <p className={styles.eyebrow}>Онлайн-сервис ИЖСИЗ · Бесплатно</p>
           <h1>16 ассоциаций</h1>
           <p>
-            Посмотрите на свой запрос через ассоциации. Пройдите путь от 16 слов
-            к одному ключевому смыслу и сохраните карту своего исследования.
+            Практика саморефлексии, которая помогает посмотреть на важный запрос
+            через собственные ассоциации и заметить личные смысловые связи.
           </p>
           <div className={styles.links}>
-            <a href="#request">Начать исследование ↓</a>
-            <a href="#instructions">Как проходить</a>
+            <a href="#instructions">Как работает практика</a>
+            <a href="#method">О методе</a>
           </div>
         </div>
         <aside className={styles.route}>
-          <p className={styles.eyebrow}>От слов — к смыслу</p>
+          <p className={styles.eyebrow}>15–30 минут</p>
           <div aria-label="16, 8, 4, 2, 1">
             {[16, 8, 4, 2, 1].map((n) => (
               <span key={n}>{n}</span>
             ))}
           </div>
-          <h2>Один запрос — пять шагов</h2>
+          <h2>Базовый результат — бесплатно</h2>
           <p>
-            Запишите первые ассоциации, последовательно объедините их в пары и
-            найдите итоговое слово.
+            Итоговое слово, весь путь ассоциаций и возможность сохранить собственную
+            рефлексию. ИИ-разбор — отдельно.
           </p>
         </aside>
       </section>
       <section className={styles.start} id="request">
         <form onSubmit={start}>
-          <p className={styles.eyebrow}>Ваш запрос</p>
+          <p className={styles.eyebrow}>Шаг 1</p>
           <h2>С чем вы хотите поработать?</h2>
-          <p>Сформулируйте тему одним словом или короткой фразой.</p>
+          <p>Сформулируйте тему одним словом или короткой фразой. Она останется ориентиром на протяжении всей практики.</p>
           <label>
             Ваш запрос
             <input
@@ -102,28 +91,24 @@ export function SixteenAssociationsExperience() {
               minLength={2}
               maxLength={120}
               required
-              placeholder="Например: деньги, отношения, работа"
+              placeholder="Например: деньги, отношения, смена работы"
             />
           </label>
           <button type="submit" disabled={query.trim().length < 2}>
-            Продолжить →
+            Продолжить
           </button>
         </form>
         <div id="instructions">
-          <h2>Как проходить</h2>
+          <p className={styles.eyebrow}>Перед началом</p><h2>Как проходить</h2>
           <ol>
-            <li>Пишите первые слова, которые приходят в голову.</li>
-            <li>Связывайте каждую пару новым словом.</li>
-            <li>Не ищите правильный ответ — опирайтесь на свои ассоциации.</li>
+            <li><strong>Пишите первое, что приходит</strong><span>Не ищите идеальный ответ.</span></li>
+            <li><strong>Ориентируйтесь на себя</strong><span>Связь может быть понятна только вам.</span></li>
+            <li><strong>Не ищите диагноз</strong><span>Это практика саморефлексии.</span></li>
           </ol>
-          <p>
-            Результат помогает исследовать запрос и не заменяет консультацию
-            специалиста.
-          </p>
         </div>
       </section>
       <section className={styles.history}>
-        <h2>Мои исследования</h2>
+        <p className={styles.eyebrow}>Личный кабинет</p><h2>Мои исследования</h2>{draftQuery && <div className={styles.draft}><div><strong>{draftQuery}</strong><p>{draftDone ? "Результат на этом устройстве" : "Черновик на этом устройстве"}</p></div><button type="button" onClick={() => { setQuery(draftQuery || ""); setResumeDraft(true); setStarted(true); }}>{draftDone ? "Открыть результат →" : "Продолжить →"}</button></div>}
         {historyState === "loading" ? (
           <p role="status">Загружаем исследования…</p>
         ) : historyState === "guest" ? (
@@ -154,6 +139,7 @@ export function SixteenAssociationsExperience() {
           <p>Здесь появятся ваши завершённые исследования.</p>
         )}
       </section>
+      <details className={styles.method} id="method"><summary>О методе 16 ассоциаций</summary><p>В основе практики — последовательное объединение собственных ассоциаций: 16 → 8 → 4 → 2 → 1. Полученное слово — повод для личной рефлексии, а не диагноз или универсальное толкование. Вы сами определяете, какой смысл имеет результат в контексте вашего запроса.</p></details>
     </div>
   );
 }

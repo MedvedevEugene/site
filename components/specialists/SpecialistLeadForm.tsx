@@ -18,7 +18,7 @@ export function SpecialistLeadForm({ specialist, recruitment = false }: { specia
     {status === "sent" ? <p role="status">Спасибо! Координатор свяжется с вами.</p> : <>
       <label>Имя<input name="name" autoComplete="name" placeholder="Как к вам обращаться" required /></label>
       <label>Как с вами связаться<input name="contact" placeholder="Телефон, email или мессенджер" required /></label>
-      <label>{recruitment ? "Расскажите о себе" : "Кратко о ситуации"}<textarea name="comment" rows={4} placeholder={recruitment ? "Ваш опыт и направления работы" : "Что вы хотите обсудить (необязательно)"} /></label>
+      <label>{recruitment ? "Расскажите о себе" : "Кратко о ситуации"}<textarea name="comment" rows={4} placeholder={recruitment ? "Ваш опыт и направления работы" : "Что сейчас важно обсудить?\n(необязательно)"} /></label>
       <label className={styles.consent}><input type="checkbox" required /><span>Я согласен с <Link href="/privacy">политикой конфиденциальности</Link></span></label>
       <button className={styles.primary} disabled={status === "sending"}>{status === "sending" ? "Отправляем…" : recruitment ? "Оставить заявку" : specialist ? "Записаться" : "Подобрать специалиста"}</button>
       {status === "error" && <p role="alert">Не удалось отправить заявку. Попробуйте ещё раз или свяжитесь с нами по телефону.</p>}

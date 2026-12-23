@@ -1118,11 +1118,15 @@
 
   .callback-popup__close {
     @apply fixed top-5 right-5 z-[210] border-0 bg-transparent p-2 cursor-pointer;
+    background: #29253f;
+    border-radius: 50%;
   }
 
   .callback-popup__container {
     @apply relative z-[205] w-full max-w-[560px] bg-white rounded-[10px] shadow-[0_4px_20px_rgba(0,0,0,0.25)];
-    overflow: visible;
+    max-height: calc(100dvh - 80px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
   }
 
   .callback-popup__wrapper {
@@ -2187,18 +2191,6 @@
 
   .testimonial-card--hero {
     @apply relative w-[260px] min-h-[213px] max-w-none p-5 flex flex-col box-border bg-white border border-black/30 rounded-[10px] shadow-none h-auto;
-    animation: hero-quote-in 0.4s ease;
-  }
-
-  @keyframes hero-quote-in {
-    from {
-      opacity: 0;
-      transform: translateY(6px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
   }
 
   .testimonial-card__quote-marks {
@@ -2278,11 +2270,11 @@
   }
 
   .hero-tilda__portrait {
-    /* Figma-кадры: фиксированная высота слота, ширина по пропорции узла — без растягивания */
+    /* Preserve each portrait's proportions inside its available column. */
     display: block;
     width: auto !important;
-    height: 100% !important;
-    max-width: none !important;
+    height: auto !important;
+    max-width: 100% !important;
     max-height: 100% !important;
     object-fit: contain !important;
     object-position: bottom center !important;
@@ -2340,6 +2332,16 @@
     @apply inline-flex size-4 shrink-0 overflow-hidden;
   }
 
+  @media (max-width: 639px) {
+    .hero-tilda__media {
+      margin-top: -16px;
+    }
+
+    .hero-tilda__tag {
+      padding-inline: 8px;
+    }
+  }
+
   @media (min-width: 1024px) {
     .hero-tilda__band {
       background: linear-gradient(to top, #f8f7e4 0%, #ffffff 50.5%);
@@ -2384,11 +2386,21 @@
     }
 
     .hero-tilda__portrait-slot {
-      /* Figma: кадры ~437–650 × ~509–516, выравниваем по низу */
-      left: 50%;
+      left: 456px;
+      right: auto;
       width: 660px;
       height: 516px;
-      transform: translateX(-38%);
+      transform: none;
+      justify-content: flex-start;
+    }
+
+    .hero-tilda__portrait-slot[data-portrait="svetlana-elistratova"] {
+      left: 415px;
+    }
+
+    .hero-tilda__portrait {
+      height: 516px !important;
+      max-width: none !important;
     }
 
     .hero-tilda__story {
@@ -2464,10 +2476,20 @@
     }
 
     .hero-tilda__portrait-slot {
-      left: 55%;
-      width: 52%;
+      left: calc(42% + 10px);
+      right: 220px;
+      width: auto;
       height: 460px;
-      transform: translateX(-50%);
+      transform: none;
+    }
+
+    .hero-tilda__portrait-slot[data-portrait="svetlana-elistratova"] {
+      left: calc(42% + 10px);
+    }
+
+    .hero-tilda__portrait {
+      height: auto !important;
+      max-width: 100% !important;
     }
 
     .hero-tilda__cloud {
@@ -3960,6 +3982,15 @@
   }
 
   @media (max-width: 639px) {
+    .ic-page__hero-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .ic-page__hero-actions {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
     .ic-page__hero-title {
       font-size: clamp(24px, 6vw, 28px);
     }
@@ -3978,8 +4009,8 @@
     }
 
     .ic-page__hero-actions .ic-page__btn--hero {
-      width: auto;
-      flex: 1 1 0;
+      width: 100%;
+      flex: none;
       min-width: 0;
       padding: 0 16px;
       font-size: 11px;
@@ -4379,6 +4410,14 @@
       margin-top: -32px;
       margin-right: -32px;
       transform: translateX(48px);
+    }
+  }
+
+  @media (min-width: 960px) and (max-width: 1199px) {
+    .bc-hero__media {
+      width: min(440px, 100%);
+      margin-right: 0;
+      transform: none;
     }
   }
 

@@ -11,8 +11,8 @@ export function AssociationsTree({ columns }: { columns: Column[] }) {
             <div className="assoc-tree__col-title">{col.title}</div>
             <div className="assoc-tree__col-num">{index + 1}</div>
             <ul className="assoc-tree__list">
-              {col.words.map((word) => (
-                <li key={word} className={word.includes("(повтор)") ? "assoc-tree__dup" : ""}>
+              {col.words.map((word, wordIndex) => (
+                <li key={`${index}-${wordIndex}`} className={word.includes("(повтор)") ? "assoc-tree__dup" : ""}>
                   {word}
                 </li>
               ))}

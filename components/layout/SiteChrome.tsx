@@ -210,6 +210,7 @@ export function Header({ onCallbackClick }: HeaderProps) {
         <div className={styles.mobileActions}>
           <button
             type="button"
+            className={styles.mobilePhoneAction}
             onClick={onCallbackClick}
             aria-label="Заказать звонок"
           >
@@ -266,8 +267,8 @@ export function Header({ onCallbackClick }: HeaderProps) {
             item.links ? (
               <details key={item.label}>
                 <summary>
-                  {item.label}
-                  <span aria-hidden="true">⌄</span>
+                  <span className={styles.navLabel}>{item.label}</span>
+                  <span className={styles.chevron} aria-hidden="true">⌄</span>
                 </summary>
                 <div>
                   {item.links.map((link) => (

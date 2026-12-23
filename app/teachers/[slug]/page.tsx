@@ -1,11 +1,12 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { createPageMetadata } from "@/components/ui/PageShell";
-import { getSpecialistDisplayRecords } from "@/lib/content";
 import { getDefaultSpecialist } from "@/lib/specialists-data";
+import { getSpecialistDisplayRecords } from "@/lib/content";
 import { resolveSpecialist } from "@/lib/specialists-display";
+import { specialistPages } from "@/lib/specialist-pages";
 import { SpecialistPhoto } from "@/components/specialists/SpecialistPhoto";
-import { SpecialistLeadForm } from "@/components/specialists/SpecialistLeadForm";
+import { SpecialistBookingButton } from "@/components/specialists/SpecialistBookingButton";
 import styles from "./profile.module.css";
 async function profile(slug: string) {
  const records = await getSpecialistDisplayRecords();
@@ -14,22 +15,37 @@ async function profile(slug: string) {
  return record ? resolveSpecialist(record) : getDefaultSpecialist(slug);
 }
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
- const teacher = await profile((await params).slug);
- return createPageMetadata(teacher?.name || "Специалист");
+ return createPageMetadata((await profile((await params).slug))?.name || "Специалист");
 }
 export default async function TeacherPage({ params }: { params: Promise<{ slug: string }> }) {
- const teacher = await profile((await params).slug);
+ const {slug} = await params;
+ const teacher = await profile(slug);
  if (!teacher) notFound();
+ const content = specialistPages[slug] || {city:'Москве',instrumental:teacher.name,paragraphs:[teacher.bio],groups:[{title:'С какими запросами работает:',items:teacher.services}]};
+ const isAsya = slug === 'asya-bykovskaya';
+ const bodyPractices = slug === 'ekaterina-skulochenko';
+ const row = (title:string, subtitle:string) => <><span><strong>{title}</strong><small>{subtitle}</small></span><span className={styles.arrow} aria-hidden="true">↗</span></>;
  return <>
   <section className={styles.hero}><div className={styles.container}>
-   <nav className={styles.breadcrumbs} aria-label="Хлебные крошки"><Link href="/">Главная</Link> · <Link href="/specialists">Специалисты</Link> · {teacher.name}</nav>
-   <div className={styles.intro}><div className={styles.photo}><SpecialistPhoto name={teacher.name} photo={teacher.photo} /></div><div>
-    <h1>{teacher.name}</h1><div className={styles.tags}>{teacher.tags.map(tag=><span key={tag}>{tag}</span>)}</div>
-    <p>{teacher.summary}</p><div className={styles.actions}><Link className={styles.primary} href="#contact">Записаться к специалисту</Link><Link className={styles.outline} href="#services">С чем работает</Link></div>
+   <Link className={styles.back} href="/specialists">← Все специалисты</Link>
+   <div className={styles.intro}><div className={styles.photo}><SpecialistPhoto name={teacher.name} photo={teacher.photo} priority /></div><div className={styles.info}>
+    <span className={styles.eyebrow}>Специалист института</span><h1>{teacher.name}</h1>
+    <div className={styles.tags}>{(content.tags || teacher.tags).map(tag=><span key={tag}>{tag}</span>)}</div>
+    <p className={styles.summary}>{content.summary || teacher.summary}</p>
+    <dl className={styles.prices}><div><dt>Индивидуальная расстановка</dt><dd>{isAsya ? '15 000' : '7 000'} руб.</dd></div><div><dt>Личный сеттинг</dt><dd>{isAsya ? '10 000' : '5 000'} руб./час</dd></div></dl>
+    <p className={styles.location}>Онлайн · Очно в {content.city}</p>
+    <div className={styles.actions}><SpecialistBookingButton specialist={teacher.name} className={styles.button}/><SpecialistBookingButton specialist={teacher.name} className={styles.button}>Задать вопрос</SpecialistBookingButton></div>
    </div></div>
   </div></section>
-  <section className={styles.container}><div className={styles.details}><div id="services"><h2>Работает с темами</h2><ul>{teacher.services.map(service=><li key={service}>{service}</li>)}</ul></div><div><h2>О специалисте</h2><p>{teacher.bio}</p></div></div></section>
-  <section className={styles.cream}><div className={styles.container}><h2>Форматы работы</h2><div className={styles.format}><span>Индивидуальная консультация</span><Link href="#contact">Записаться →</Link></div><div className={styles.format}><span>Индивидуальная расстановка</span><Link href="/individual-consultations#methods">Подробнее →</Link></div><div className={styles.format}><span>Расстановочная группа</span><Link href="/rasstanovochnye-gruppy">Ближайшие даты →</Link></div></div></section>
-  <section className={styles.booking} id="contact"><SpecialistLeadForm specialist={teacher.name}/><Link href="/specialists#selection">Помочь выбрать специалиста →</Link></section>
+  <section className={styles.about}><div className={styles.container}><span className={styles.eyebrow}>Подробнее</span><h2>О специалисте</h2><div className={styles.biography}>
+   {content.paragraphs.map(p=><p key={p}>{p}</p>)}
+   {content.groups.map(group=><div className={styles.group} key={group.title}><h3>{group.title}</h3><ul>{group.items.map(item=><li key={item}>{item}</li>)}</ul></div>)}
+  </div></div></section>
+  <section className={styles.formats}><div className={styles.container}><span className={styles.eyebrow}>Выберите подходящий формат</span><h2>Где можно работать с {content.instrumental}</h2><div className={styles.formatGrid}>
+   <article className={styles.formatCard}><span className={styles.pill}>Личная работа</span><h3>Индивидуальная работа</h3><SpecialistBookingButton specialist={teacher.name} className={styles.formatRow}>{row('Личный сеттинг','Индивидуальная консультация один на один')}</SpecialistBookingButton><SpecialistBookingButton specialist={teacher.name} className={styles.formatRow}>{row('Индивидуальная расстановка','Онлайн или очно')}</SpecialistBookingButton></article>
+   <article className={styles.formatCard}><span className={styles.pill}>{bodyPractices?'Работа с телом':'Обучение'}</span><h3>{bodyPractices?'Телесные практики':'Программы ИЖСИЗ'}</h3>
+    {bodyPractices ? <><SpecialistBookingButton specialist={teacher.name} className={styles.formatRow}>{row('Добаюкивание','Практика бережного восстановления контакта с собой')}</SpecialistBookingButton><SpecialistBookingButton specialist={teacher.name} className={styles.formatRow}>{row('Пеленание','Телесная практика завершения и интеграции пережитого опыта')}</SpecialistBookingButton></> : <><Link className={styles.formatRow} href="/base-cource">{row('Базовый курс по системным расстановкам','Старт в методе')}</Link><Link className={styles.formatRow} href="/business-cource">{row('Бизнес-расстановки','Для практиков и руководителей')}</Link></>}
+   </article>
+  </div></div></section>
  </>;
 }

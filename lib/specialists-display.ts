@@ -1,4 +1,4 @@
-import { SPECIALIST_PROFILES, getDefaultSpecialist, type SpecialistProfile } from "./specialists-data";
+import { SPECIALIST_PROFILES, EXTRA_SPECIALIST_PROFILES, getDefaultSpecialist, type SpecialistProfile } from "./specialists-data";
 export type SpecialistCarouselItem = SpecialistProfile;
 type SpecialistRecord = { slug: string; name: string; role: string; photoUrl: string; bio?: string | null; services?: string[]; published?: boolean };
 export function resolveSpecialist(s: SpecialistRecord): SpecialistProfile {
@@ -12,14 +12,17 @@ export function resolveSpecialist(s: SpecialistRecord): SpecialistProfile {
     summary: fallback?.summary ?? s.bio ?? s.role,
     bio: s.bio || fallback?.bio || "",
     services: s.services?.length ? s.services : fallback?.services ?? [],
+    instituteRoles: fallback?.instituteRoles,
+    education: fallback?.education,
   };
 }
 export function resolveSpecialistsForCarousel(db: SpecialistRecord[]): SpecialistCarouselItem[] {
   const bySlug = new Map(db.map(s=>[s.slug,s]));
-  const defaults = SPECIALIST_PROFILES.flatMap(s=>{
+  const profiles = [...SPECIALIST_PROFILES, ...EXTRA_SPECIALIST_PROFILES];
+  const defaults = profiles.flatMap(s=>{
     const record=bySlug.get(s.slug);
     if(record?.published === false) return [];
     return [record ? resolveSpecialist(record) : s];
   });
-  return [...defaults, ...db.filter(s=>s.published !== false && !SPECIALIST_PROFILES.some(p=>p.slug===s.slug)).map(resolveSpecialist)];
+  return [...defaults, ...db.filter(s=>s.published !== false && !profiles.some(p=>p.slug===s.slug)).map(resolveSpecialist)];
 }

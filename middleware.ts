@@ -1,5 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { USER_SESSION_COOKIE } from "@/lib/user-auth";
+import { USER_SESSION_COOKIE } from "@/lib/auth-constants";
 
 /** Edge: только наличие cookie; полная проверка роли — в layout / API. */
 export function middleware(request: NextRequest) {

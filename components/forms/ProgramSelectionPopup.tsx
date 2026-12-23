@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, type FormEvent } from "react";
+import { useModal } from "./useModal";
 
 interface ProgramSelectionPopupProps {
   open: boolean;
@@ -11,9 +12,13 @@ export function ProgramSelectionPopup({ open, onClose }: ProgramSelectionPopupPr
   const [sent, setSent] = useState(false);
   const [sending, setSending] = useState(false);
   const [error, setError] = useState(false);
+  const dialogRef = useModal(open, onClose);
 
   useEffect(() => {
-    if (!open) setSent(false);
+    if (!open) {
+      setSent(false);
+      setError(false);
+    }
   }, [open]);
 
   if (!open) return null;
@@ -48,7 +53,8 @@ export function ProgramSelectionPopup({ open, onClose }: ProgramSelectionPopupPr
 
   return (
     <div className="fixed inset-0 z-[200] flex items-center justify-center p-4 bg-black/50" onClick={onClose}>
-      <div className="bg-white rounded-[10px] p-8 max-w-lg w-full" onClick={(e) => e.stopPropagation()}>
+      <div ref={dialogRef} role="dialog" aria-modal="true" aria-label="Подбор программы" tabIndex={-1} className="relative bg-white rounded-[10px] p-6 sm:p-8 max-w-lg w-full max-h-[calc(100dvh-32px)] overflow-y-auto" onClick={(e) => e.stopPropagation()}>
+        <button type="button" aria-label="Закрыть подбор программы" className="absolute right-2 top-2 flex size-9 items-center justify-center text-2xl text-primary" onClick={onClose}>×</button>
         {sent ? (
           <>
             <h3 className="font-body text-xl font-medium m-0 mb-3 text-center">Спасибо!</h3>
@@ -71,17 +77,22 @@ export function ProgramSelectionPopup({ open, onClose }: ProgramSelectionPopupPr
             <form onSubmit={handleSubmit} className="flex flex-col gap-3">
               <input
                 name="name"
+                aria-label="Ваше имя"
+                autoComplete="name"
                 required
                 placeholder="Ваше имя"
                 className="border border-[#c9c9c9] rounded-[5px] px-4 py-3 text-base"
               />
               <input
                 name="phone"
+                type="tel"
+                aria-label="Телефон"
+                autoComplete="tel"
                 required
                 placeholder="Телефон"
                 className="border border-[#c9c9c9] rounded-[5px] px-4 py-3 text-base"
               />
-              <select name="contact" className="border border-[#c9c9c9] rounded-[5px] px-4 py-3 text-base">
+              <select name="contact" aria-label="Способ связи" className="border border-[#c9c9c9] rounded-[5px] px-4 py-3 text-base">
                 <option value="phone">Телефон</option>
                 <option value="telegram">Telegram</option>
                 <option value="whatsapp">WhatsApp</option>
@@ -89,7 +100,7 @@ export function ProgramSelectionPopup({ open, onClose }: ProgramSelectionPopupPr
               </select>
               {error && <p role="alert">Не удалось отправить заявку. Попробуйте ещё раз.</p>}
               <button disabled={sending} type="submit" className="btn btn-primary w-full mt-2">
-                Отправить
+                {sending ? "Отправляем…" : "Отправить"}
               </button>
             </form>
           </>

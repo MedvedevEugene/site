@@ -170,6 +170,7 @@ export function HeroSection({ heroPortrait }: HeroSectionProps) {
               {slides.map((item, slideIndex) => (
                 <div
                   key={item.id}
+                  data-portrait={item.id}
                   className={`hero-tilda__portrait-slot${
                     slideIndex === index ? " hero-tilda__portrait-slot--active" : ""
                   }`}

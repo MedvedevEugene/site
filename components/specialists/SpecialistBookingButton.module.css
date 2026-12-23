@@ -1,0 +1,5 @@
+.overlay{position:fixed;inset:0;z-index:210;background:#29253f99;display:flex;align-items:center;justify-content:center;padding:24px}
+.dialog{position:relative;width:min(560px,100%);max-height:calc(100dvh - 48px);overflow:auto;background:white;border-radius:24px;overscroll-behavior:contain}
+.close{position:sticky;top:12px;display:block;margin:12px 12px -44px auto;width:32px;height:32px;border:1px solid #29253f;border-radius:50%;background:white;color:#29253f;z-index:1;font-size:24px;line-height:1;cursor:pointer}
+.close:hover{background:#7145cb;color:white;border-color:#7145cb}
+@media(max-width:650px){.overlay{padding:16px}.dialog{max-height:calc(100dvh - 32px)}}

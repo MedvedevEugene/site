@@ -11,7 +11,7 @@ export const HELP_LINKS = [
   { label: "Телесная терапия", href: "/telese-terapiya" },
 ];
 export const TOOL_LINKS = [
-  { label: "Все онлайн-сервисы", href: "/psychological-help#online-tools" },
+  { label: "Все онлайн-сервисы", href: "/online-services" },
   { label: "16 ассоциаций", href: "/16-associations" },
   { label: "Пирамида НЛУ", href: "/nlu" },
   { label: "Инсайтограф", href: "/ptichno-rybko" },

@@ -5,6 +5,7 @@ export type SearchResult = {
 };
 
 export const SEARCHABLE_PAGES: SearchResult[] = [
+  { title: "Онлайн-сервисы", href: "/online-services", description: "Инструменты для самостоятельного исследования запроса: 16 ассоциаций, НЛУ, Инсайтограф" },
   { title: "Специалисты ИЖСИЗ", href: "/specialists", description: "Психологи, расстановщики, преподаватели, подбор специалиста" },
   { title: "Психологическая помощь", href: "/psychological-help", description: "Форматы помощи: консультации, индивидуальные расстановки, группы, телесная терапия" },
   {

@@ -1,5 +1,5 @@
 "use client";
-import { useRef, useState } from "react";
+import { useRef } from "react";
 import { SpecialistCard } from "@/components/specialists/SpecialistCard";
 import Link from "next/link";
 import Image from "next/image";
@@ -92,13 +92,12 @@ export function PsychologicalHelpPage({
 }) {
   const { openCallbackPopup } = useCallbackPopup();
   const track = useRef<HTMLDivElement>(null);
-  const [allSpecialists, setAllSpecialists] = useState(false);
   const scroll = (direction: number) => {
     const element = track.current;
     const card = element?.firstElementChild as HTMLElement | null;
     if (element && card)
       element.scrollBy({
-        left: direction * (card.offsetWidth + 40),
+        left: direction * (card.offsetWidth + (parseFloat(getComputedStyle(element).columnGap) || 0)),
         behavior: "smooth",
       });
   };
@@ -189,7 +188,7 @@ export function PsychologicalHelpPage({
                 </div>
                 <Link
                   href={format.href}
-                  className={index === 0 ? styles.primary : styles.outline}
+                  className={styles.outline}
                 >
                   {format.button}
                   <Arrow />
@@ -238,7 +237,7 @@ export function PsychologicalHelpPage({
             </p>
           </div>
           <div className={styles.carousel}>
-            {!allSpecialists && specialists.length > 1 && (
+            {specialists.length > 1 && (
               <>
                 <button
                   type="button"
@@ -260,7 +259,7 @@ export function PsychologicalHelpPage({
             )}
             <div
               ref={track}
-              className={allSpecialists ? styles.specialistGrid : styles.track}
+              className={styles.track}
             >
               {specialists.map((specialist, index) => (
                 <SpecialistCard key={specialist.slug} specialist={specialist} featured={index === 0} className={styles.specialist} />
@@ -268,15 +267,7 @@ export function PsychologicalHelpPage({
             </div>
           </div>
           <div className={styles.centerAction}>
-            <Link href="/specialists" className={styles.outline}>Каталог специалистов ↗</Link>
-            <button
-              type="button"
-              className={styles.outline}
-              aria-expanded={allSpecialists}
-              onClick={() => setAllSpecialists(!allSpecialists)}
-            >
-              {allSpecialists ? "Свернуть список" : "Все специалисты"}
-            </button>
+            <Link href="/specialists" className={styles.outline}>Все специалисты</Link>
           </div>
         </div>
       </section>
