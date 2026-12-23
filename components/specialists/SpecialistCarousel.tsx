@@ -7,10 +7,9 @@ import styles from "./SpecialistCarousel.module.css";
 
 type Props = {
   specialists: readonly SpecialistProfile[];
-  highlightFirst?: boolean;
 };
 
-export function SpecialistCarousel({ specialists, highlightFirst = false }: Props) {
+export function SpecialistCarousel({ specialists }: Props) {
   const track = useRef<HTMLDivElement>(null);
   const [position, setPosition] = useState({ start: true, end: false });
 
@@ -45,11 +44,10 @@ export function SpecialistCarousel({ specialists, highlightFirst = false }: Prop
   return (
     <div className={styles.carousel}>
       <div className={styles.track} ref={track} onScroll={updatePosition}>
-        {specialists.map((specialist, i) => (
+        {specialists.map(specialist => (
           <SpecialistCard
             specialist={specialist}
             key={specialist.slug}
-            featured={highlightFirst && i === 0}
             className={styles.item}
           />
         ))}

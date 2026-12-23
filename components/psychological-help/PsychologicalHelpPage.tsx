@@ -177,7 +177,7 @@ export function PsychologicalHelpPage({
                 </div>
                 <Link
                   href={format.href}
-                  className={index === 0 ? styles.primary : styles.outline}
+                  className={styles.outline}
                 >
                   {format.button}
                   <Arrow />
@@ -226,7 +226,7 @@ export function PsychologicalHelpPage({
             </p>
           </div>
         </div>
-        <SpecialistCarousel specialists={specialists} highlightFirst />
+        <SpecialistCarousel specialists={specialists} />
         <div className={styles.inner}>
           <div className={styles.centerAction}>
             <Link href="/specialists" className={styles.outline}>Все специалисты</Link>

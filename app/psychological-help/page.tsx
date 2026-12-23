@@ -31,7 +31,7 @@ export default async function Page() {
     ),
     getMediaUrl(
       "psychological-help-hero",
-      "/images/individual-consultations/hero.png",
+      "/images/hero/psychological-help.png",
     ),
   ]);
   return (

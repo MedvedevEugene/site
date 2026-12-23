@@ -1283,6 +1283,7 @@
   .phone-country-input__select-wrap { display: flex; align-items: stretch; }
   .phone-country-input__select { line-height: 1; justify-content: center; }
   .phone-country-input__caret {
+    margin-inline: 5px 6px;
     display: block;
     flex: none;
     width: 12px;
@@ -5097,4 +5098,17 @@
 @media (min-width: 1024px) and (max-width: 1250px) {
   .ic-page__hero-actions .ic-page__btn--hero { font-size: 12px; padding: 12px 14px; white-space: normal; }
   .ic-price-card__title { font-size: 25px; }
+}
+
+/* Let the field reserve space for the dropdown indicator, including in Safari. */
+form select[name="contact"] {
+  appearance: none;
+  padding-inline-end: 44px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 4l4 4 4-4' fill='none' stroke='%2369657c' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-position: right 16px center;
+  background-repeat: no-repeat;
+  background-size: 12px;
+}
+@media (forced-colors: active) {
+  form select[name="contact"] { appearance: auto; background-image: none; }
 }

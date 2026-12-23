@@ -660,7 +660,6 @@
   .topics li { padding: 9px 10px; gap: 7px; font-size: 12px; border-radius: 10px; }
   .topics img { width: 16px; height: 16px; }
   .format > a { width: 100%; justify-content: space-between; min-height: 42px; }
-  .format .primary { background: transparent; color: #272344; }
   .pick { background-size: 100% 100%; background-image: radial-gradient(circle at 107% 74%, #bffaff, #875adb 16%, transparent 52%); }
   .pick::before { width: 45%; right: -5%; height: 24px; }
   .pickInner > div:last-child { max-width: none; }
